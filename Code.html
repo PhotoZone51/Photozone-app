@@ -1,1 +1,434 @@
-//Kyta
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Bishkek Photo Spots — Tourist Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a2332;
+      --accent: #3b82f6;
+      --gold: #fbbf24;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --success: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a5f, #0f172a);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #334155;
+      flex-shrink: 0;
+    }
+    header h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .main {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+    #map {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      z-index: 1;
+    }
+    .sidebar {
+      width: 360px;
+      max-width: 100%;
+      background: var(--card);
+      border-left: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .filters {
+      padding: 12px;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filters button {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .filters button.active,
+    .filters button:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+    .spot-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .spot-card:hover,
+    .spot-card.active {
+      border-color: var(--accent);
+      background: #1e293b;
+    }
+    .spot-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge {
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #334155;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .badge.nature { background: #14532d; color: #86efac; }
+    .badge.city { background: #1e3a8a; color: #93c5fd; }
+    .badge.photo { background: #7c2d12; color: #fdba74; }
+    .stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin: 4px 0;
+    }
+    .stars .empty { color: #475569; }
+    .spot-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .tip {
+      font-size: 0.75rem;
+      color: var(--success);
+      margin-top: 6px;
+    }
+    .legend {
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid #334155;
+      background: #0f172a;
+    }
+    .legend strong { color: var(--gold); }
+    /* Mobile */
+    @media (max-width: 768px) {
+      .main { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        height: 42%;
+        border-left: none;
+        border-top: 1px solid #334155;
+      }
+      #map { height: 58%; }
+    }
+    /* Leaflet popup tweaks */
+    .leaflet-popup-content-wrapper {
+      background: var(--card);
+      color: var(--text);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .leaflet-popup-tip { background: var(--card); }
+    .leaflet-popup-content { margin: 12px 14px; min-width: 180px; }
+    .popup-title { font-weight: 700; margin-bottom: 4px; }
+    .popup-stars { color: var(--gold); margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>📸 Bishkek Photo Spots</h1>
+      <p>Best places for phone & camera • City + Ala-Archa</p>
+    </div>
+  </header>
+
+  <div class="main">
+    <div id="map"></div>
+    <aside class="sidebar">
+      <div class="filters">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="city">City</button>
+        <button data-filter="nature">Nature</button>
+        <button data-filter="photo">Top Photo</button>
+        <button data-filter="5">★★★★★ only</button>
+      </div>
+      <div class="list" id="spot-list"></div>
+      <div class="legend">
+        <strong>Mobile Camera Rating:</strong> 1★ hard / low light · 5★ perfect for phones (open, bright, easy framing)
+      </div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // ——— Data ———
+    const spots = [
+      {
+        id: 1,
+        name: "Ala-Too Square",
+        lat: 42.87639,
+        lng: 74.60389,
+        type: "city",
+        rating: 5,
+        desc: "Central square with Manas statue, huge flagpole and Historical Museum. Classic city + mountain backdrop shots.",
+        tip: "Best at golden hour or during flag ceremony. Wide open, very phone-friendly."
+      },
+      {
+        id: 2,
+        name: "Oak Park (Dubovy Park)",
+        lat: 42.8785,
+        lng: 74.6105,
+        type: "city",
+        rating: 5,
+        desc: "Tree-lined paths and open-air sculptures. Great for portraits and autumn colors.",
+        tip: "Soft light under trees works well on mobile. Easy framing."
+      },
+      {
+        id: 3,
+        name: "Victory Square",
+        lat: 42.8768,
+        lng: 74.5975,
+        type: "city",
+        rating: 4,
+        desc: "Yurt-shaped monument and eternal flame. Strong geometric lines and city views.",
+        tip: "Good contrast for phones. Slightly better with evening lights."
+      },
+      {
+        id: 4,
+        name: "Panfilov Park & Ferris Wheel",
+        lat: 42.8750,
+        lng: 74.6000,
+        type: "city",
+        rating: 4,
+        desc: "Green park with Ferris wheel offering elevated city + mountain views.",
+        tip: "Ride the wheel for unique angles. Mobile works well in good weather."
+      },
+      {
+        id: 5,
+        name: "Osh Bazaar",
+        lat: 42.8740,
+        lng: 74.5820,
+        type: "city",
+        rating: 3,
+        desc: "Vibrant market colors, spices, people. Authentic street photography.",
+        tip: "Crowded and mixed light — phones struggle a bit. Use HDR / night mode carefully."
+      },
+      {
+        id: 6,
+        name: "City Viewpoint (south hills)",
+        lat: 42.8300,
+        lng: 74.5900,
+        type: "photo",
+        rating: 5,
+        desc: "Elevated spots south of the city with full Bishkek + Ala-Too mountain panorama.",
+        tip: "Sunrise/sunset magic. Wide open — excellent for phones."
+      },
+      {
+        id: 7,
+        name: "Chunkurchak Gorge viewpoint",
+        lat: 42.7200,
+        lng: 74.5200,
+        type: "nature",
+        rating: 5,
+        desc: "About 40 min from city. Ridges with full capital view framed by mountains.",
+        tip: "Very phone-friendly panoramic shots. Clear air days are best."
+      },
+      {
+        id: 8,
+        name: "Ala-Archa Alplager (base)",
+        lat: 42.5624,
+        lng: 74.4825,
+        type: "nature",
+        rating: 5,
+        desc: "Main valley base in Ala-Archa National Park. River, spruce forest, snow peaks.",
+        tip: "Easy access, dramatic scale. Perfect for mobile landscape shots."
+      },
+      {
+        id: 9,
+        name: "Ak-Sai Waterfall trail",
+        lat: 42.5450,
+        lng: 74.4950,
+        type: "nature",
+        rating: 4,
+        desc: "Popular hike to waterfall (~4 km one way). Forests, meadows, cascade.",
+        tip: "Great scenery. Phones handle it well in daylight; steeper sections need care."
+      },
+      {
+        id: 10,
+        name: "Broken Heart Rock (Ala-Archa)",
+        lat: 42.5500,
+        lng: 74.4900,
+        type: "photo",
+        rating: 5,
+        desc: "Iconic rock formation with distinctive silhouette. Popular photo stop.",
+        tip: "Excellent composition for phones. Best mid-morning or late afternoon."
+      },
+      {
+        id: 11,
+        name: "Racek Hut area / glacier views",
+        lat: 42.5200,
+        lng: 74.5050,
+        type: "nature",
+        rating: 3,
+        desc: "Higher alpine zone (~3300 m). Glacier and peak amphitheater views.",
+        tip: "Epic but harder access & weather. Phones work, but conditions can be tough."
+      },
+      {
+        id: 12,
+        name: "Ala-Archa River Trail",
+        lat: 42.5550,
+        lng: 74.4750,
+        type: "nature",
+        rating: 5,
+        desc: "Easy riverside walk with wide valley and mountain views. Family-friendly.",
+        tip: "Open, bright, easy framing — one of the most mobile-friendly spots."
+      }
+    ];
+
+    // ——— Map ———
+    const map = L.map("map", {
+      center: [42.75, 74.55],
+      zoom: 10,
+      zoomControl: true
+    });
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "© OpenStreetMap",
+      maxZoom: 18
+    }).addTo(map);
+
+    const markers = {};
+    const listEl = document.getElementById("spot-list");
+
+    function starsHtml(r) {
+      let s = "";
+      for (let i = 1; i <= 5; i++) {
+        s += i <= r ? "★" : "<span class='empty'>★</span>";
+      }
+      return s;
+    }
+
+    function createMarker(spot) {
+      const color = spot.rating >= 5 ? "#22c55e" : spot.rating >= 4 ? "#3b82f6" : "#f59e0b";
+      const icon = L.divIcon({
+        className: "",
+        html: `<div style="
+          background:${color};
+          width:28px;height:28px;border-radius:50%;
+          border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.4);
+          display:flex;align-items:center;justify-content:center;
+          font-size:12px;font-weight:700;color:#fff;">${spot.rating}</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+
+      const marker = L.marker([spot.lat, spot.lng], { icon }).addTo(map);
+      marker.bindPopup(`
+        <div class="popup-title">${spot.name}</div>
+        <div class="popup-stars">${starsHtml(spot.rating)} mobile</div>
+        <div style="font-size:0.85rem;margin-top:4px;">${spot.desc}</div>
+        <div style="font-size:0.75rem;color:#86efac;margin-top:6px;">💡 ${spot.tip}</div>
+      `);
+      marker.on("click", () => highlightCard(spot.id));
+      markers[spot.id] = marker;
+      return marker;
+    }
+
+    spots.forEach(createMarker);
+
+    function renderList(filter = "all") {
+      listEl.innerHTML = "";
+      const filtered = spots.filter(s => {
+        if (filter === "all") return true;
+        if (filter === "5") return s.rating === 5;
+        return s.type === filter || (filter === "photo" && s.type === "photo");
+      });
+
+      filtered.forEach(spot => {
+        const card = document.createElement("div");
+        card.className = "spot-card";
+        card.dataset.id = spot.id;
+        card.innerHTML = `
+          <h3>
+            ${spot.name}
+            <span class="badge ${spot.type}">${spot.type}</span>
+          </h3>
+          <div class="stars">${starsHtml(spot.rating)} <span style="color:var(--muted);font-size:0.75rem;">mobile camera</span></div>
+          <p>${spot.desc}</p>
+          <div class="tip">💡 ${spot.tip}</div>
+        `;
+        card.addEventListener("click", () => {
+          map.setView([spot.lat, spot.lng], 14, { animate: true });
+          markers[spot.id].openPopup();
+          highlightCard(spot.id);
+        });
+        listEl.appendChild(card);
+      });
+    }
+
+    function highlightCard(id) {
+      document.querySelectorAll(".spot-card").forEach(c => c.classList.remove("active"));
+      const card = document.querySelector(`.spot-card[data-id="${id}"]`);
+      if (card) {
+        card.classList.add("active");
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    // Filters
+    document.querySelectorAll(".filters button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderList(btn.dataset.filter);
+      });
+    });
+
+    renderList();
+
+    // Fit bounds initially
+    const group = L.featureGroup(Object.values(markers));
+    map.fitBounds(group.getBounds().pad(0.15));
+  </script>
+</body>
+</html>
