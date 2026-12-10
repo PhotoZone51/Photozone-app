@@ -2,10 +2,10 @@ const i18n = {
   en: {
     title: "📸 Bishkek & Ala-Archa",
     subtitle: "Photo zones • Peaks • Routes • City",
-    legend: "<strong>Mobile ★</strong> = phone-camera friendliness · <strong>Alpine</strong> = peaks & routes (grade, height) · Filters by activity",
-    filters: { all: "All", city: "City", photo: "Photo", nature: "Hike", alpine: "Alpine" },
+    legend: "<strong>Mobile ★</strong> = phone friendliness · <strong>Alpine</strong> = peaks/routes · <strong>Food</strong> = where to eat · Filters by type",
+    filters: { all: "All", city: "City", photo: "Photo", nature: "Hike", alpine: "Alpine", food: "Food" },
     mobileLabel: "mobile",
-    badge: { city: "city", nature: "hike", photo: "photo", alpine: "alpine" },
+    badge: { city: "city", nature: "hike", photo: "photo", alpine: "alpine", food: "food" },
     spots: {
       1: { name: "Ala-Too Square", desc: "Central square: Manas statue, flagpole, Historical Museum. Classic city + mountain shots.", tip: "Golden hour or flag ceremony. Wide open — excellent for phones." },
       2: { name: "Oak Park", desc: "Tree alleys and outdoor sculptures. Portraits and autumn colours.", tip: "Soft light under trees works great on mobile." },
@@ -26,16 +26,23 @@ const i18n = {
       17: { name: "Peak Free Korea", desc: "~4740–4777 m. Famous north face. Serious alpine routes (5A–6A).", tip: "From Racek / glacier. Experienced climbers only." },
       18: { name: "Peak Semenov-Tian-Shansky", desc: "Highest in the range ~4895 m. Long serious routes from the Ak-Sai / Korona area.", tip: "High mountain expedition style. Not a day trip." },
       19: { name: "Adygene valley / lake area", desc: "Side valley west of main Ala-Archa. Lake, quieter trails, Peak Adygene ~4350 m (1B).", tip: "Good for less crowded hiking and photography." },
-      20: { name: "Ak-Sai glacier viewpoint", desc: "Moraine and glacier edge near Racek / higher. Dramatic ice and peak amphitheatre.", tip: "Strong photo zone for alpinists and landscape shooters. Watch crevasses." }
+      20: { name: "Ak-Sai glacier viewpoint", desc: "Moraine and glacier edge near Racek / higher. Dramatic ice and peak amphitheatre.", tip: "Strong photo zone for alpinists and landscape shooters. Watch crevasses." },
+      21: { name: "Cafe Faiza", desc: "Famous local spot for lagman, plov, manty and samsa. Generous portions, fair prices. Classic first Kyrgyz meal.", tip: "Go for lunch. Busy at peak hours — worth the wait." },
+      22: { name: "Navat", desc: "Traditional Kyrgyz restaurant chain. Plov, beshbarmak, ethno décor and atmosphere.", tip: "Good for groups. Several branches in the centre." },
+      23: { name: "Supara Ethno Complex", desc: "Ethno complex outside the city centre: yurts, national cuisine, cultural show. Strong tourist experience + food.", tip: "Book if possible. Combine with a short trip out of the centre." },
+      24: { name: "SIERRA Coffee", desc: "Popular cafe for coffee, breakfast and light meals. Comfortable stop between sightseeing.", tip: "Several locations. Reliable for laptop or quick break." },
+      25: { name: "State Historical Museum", desc: "Main museum on Ala-Too Square. History of Kyrgyzstan from ancient times to independence.", tip: "Pair with the square and flag ceremony." },
+      26: { name: "Bishkek Central Mosque", desc: "Large modern mosque with impressive architecture. Important cultural and photo landmark.", tip: "Dress modestly. Exterior is very photogenic." },
+      27: { name: "Frunze Museum", desc: "House-museum of Mikhail Frunze. Small but atmospheric Soviet-era history site.", tip: "Quick visit near the centre." },
     }
   },
   ru: {
     title: "📸 Бишкек и Ала-Арча",
     subtitle: "Фотозоны • Пики • Маршруты • Город",
-    legend: "<strong>★ мобильная</strong> = удобство для телефона · <strong>Alpine</strong> = пики и маршруты (категория, высота) · Фильтры по типу",
-    filters: { all: "Все", city: "Город", photo: "Фото", nature: "Трек", alpine: "Альп" },
+    legend: "<strong>★ мобильная</strong> = удобство для телефона · <strong>Alpine</strong> = пики · <strong>Еда</strong> = где поесть · Фильтры по типу",
+    filters: { all: "Все", city: "Город", photo: "Фото", nature: "Трек", alpine: "Альп", food: "Еда" },
     mobileLabel: "моб.",
-    badge: { city: "город", nature: "трек", photo: "фото", alpine: "альп" },
+    badge: { city: "город", nature: "трек", photo: "фото", alpine: "альп", food: "еда" },
     spots: {
       1: { name: "Площадь Ала-Тоо", desc: "Центр: статуя Манаса, флагшток, Исторический музей. Классика города на фоне гор.", tip: "Золотой час или церемония флага. Открыто — отлично для телефона." },
       2: { name: "Дубовый парк", desc: "Аллеи и скульптуры. Портреты и осенние краски.", tip: "Мягкий свет под деревьями хорошо ложится на телефон." },
@@ -56,7 +63,14 @@ const i18n = {
       17: { name: "Пик Свободная Корея", desc: "~4740–4777 м. Знаменитая северная стена. Серьёзные маршруты 5А–6А.", tip: "С Рацека / ледника. Только для опытных." },
       18: { name: "Пик Семёнова-Тян-Шанского", desc: "Высшая точка района ~4895 м. Длинные серьёзные маршруты из зоны Ак-Сай / Корона.", tip: "Экспедиционный характер. Не однодневка." },
       19: { name: "Ущелье Адыгене / озеро", desc: "Боковое ущелье западнее главной долины. Озеро, тише тропы, пик Адыгене ~4350 м (1Б).", tip: "Меньше людей — хорошо для трека и фото." },
-      20: { name: "Смотровая на ледник Ак-Сай", desc: "Морена и край ледника у Рацека / выше. Лёд и амфитеатр вершин.", tip: "Сильная фотозона для альпинистов и пейзажистов. Осторожно с трещинами." }
+      20: { name: "Смотровая на ледник Ак-Сай", desc: "Морена и край ледника у Рацека / выше. Лёд и амфитеатр вершин.", tip: "Сильная фотозона для альпинистов и пейзажистов. Осторожно с трещинами." },
+      21: { name: "Кафе «Фаиза»", desc: "Легендарное место: лагман, плов, манты, самса. Большие порции, доступные цены. Классика для первого кыргызского обеда.", tip: "Лучше в обед. В час пик очередь — стоит подождать." },
+      22: { name: "Нават", desc: "Сеть традиционных ресторанов. Плов, бешбармак, этно-атмосфера.", tip: "Удобно для компаний. Несколько филиалов в центре." },
+      23: { name: "Этнокомплекс «Супара»", desc: "За городом: юрты, национальная кухня, культурная программа. Сильный туристический опыт + еда.", tip: "Лучше забронировать. Можно совместить с короткой поездкой." },
+      24: { name: "SIERRA Coffee", desc: "Популярная кофейня: кофе, завтраки, лёгкая еда. Удобная остановка между осмотром города.", tip: "Несколько точек. Надёжно для перерыва." },
+      25: { name: "Исторический музей", desc: "Главный музей на площади Ала-Тоо. История Кыргызстана от древности до независимости.", tip: "Совмещайте с площадью и церемонией флага." },
+      26: { name: "Центральная мечеть", desc: "Большая современная мечеть, впечатляющая архитектура. Важная культурная и фототочка.", tip: "Скромная одежда. Фасад очень фотогеничен." },
+      27: { name: "Музей Фрунзе", desc: "Дом-музей Михаила Фрунзе. Небольшой, но атмосферный советский исторический объект.", tip: "Быстрый визит недалеко от центра." },
     }
   }
 };
@@ -81,7 +95,16 @@ const spotsMeta = [
   { id: 15, lat: 42.5220, lng: 74.5050, type: "alpine", rating: 2, diff: "1B–2A", elev: "~4240 m" },
   { id: 16, lat: 42.5100, lng: 74.5150, type: "alpine", rating: 1, diff: "2A–6A", elev: "~4860 m" },
   { id: 17, lat: 42.5150, lng: 74.5200, type: "alpine", rating: 1, diff: "5A–6A", elev: "~4750 m" },
-  { id: 18, lat: 42.5050, lng: 74.5250, type: "alpine", rating: 1, diff: "hard", elev: "~4895 m" }
+  { id: 18, lat: 42.5050, lng: 74.5250, type: "alpine", rating: 1, diff: "hard", elev: "~4895 m" },
+  // Food
+  { id: 21, lat: 42.8745, lng: 74.6120, type: "food", rating: 4 },
+  { id: 22, lat: 42.8758, lng: 74.5985, type: "food", rating: 4 },
+  { id: 23, lat: 42.7900, lng: 74.6200, type: "food", rating: 5 },
+  { id: 24, lat: 42.8720, lng: 74.5950, type: "food", rating: 5 },
+  // More tourist
+  { id: 25, lat: 42.8768, lng: 74.6045, type: "city", rating: 4 },
+  { id: 26, lat: 42.8805, lng: 74.6155, type: "city", rating: 5 },
+  { id: 27, lat: 42.8775, lng: 74.6080, type: "city", rating: 3 }
 ];
 
 let currentLang = "en";
@@ -102,6 +125,7 @@ function getSpotText(id) {
 function markerColor(meta) {
   if (meta.type === "alpine") return "#a78bfa";
   if (meta.type === "photo") return "#fb923c";
+  if (meta.type === "food") return "#f43f5e";
   if (meta.rating >= 5) return "#22c55e";
   if (meta.rating >= 4) return "#3b82f6";
   return "#f59e0b";
@@ -151,6 +175,7 @@ function renderFilters() {
     <button data-filter="photo" class="${currentFilter === "photo" ? "active" : ""}">${f.photo}</button>
     <button data-filter="nature" class="${currentFilter === "nature" ? "active" : ""}">${f.nature}</button>
     <button data-filter="alpine" class="${currentFilter === "alpine" ? "active" : ""}">${f.alpine}</button>
+    <button data-filter="food" class="${currentFilter === "food" ? "active" : ""}">${f.food}</button>
   `;
   container.querySelectorAll("button").forEach(btn => {
     btn.addEventListener("click", () => {
