@@ -7,12 +7,14 @@
   --accent: #3b82f6;
   --accent-soft: rgba(59, 130, 246, 0.15);
   --gold: #fbbf24;
-  --gold-soft: rgba(251, 191, 36, 0.15);
   --text: #f1f5f9;
   --muted: #94a3b8;
   --success: #22c55e;
   --success-soft: rgba(34, 197, 94, 0.15);
-  --danger: #f97316;
+  --alpine: #a78bfa;
+  --alpine-soft: rgba(167, 139, 250, 0.18);
+  --photo: #fb923c;
+  --photo-soft: rgba(251, 146, 60, 0.18);
   --radius: 14px;
   --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
 }
@@ -35,7 +37,6 @@ body {
   line-height: 1.45;
 }
 
-/* ===== Header ===== */
 header {
   background: linear-gradient(135deg, #0f1c2e 0%, #1a2d4a 50%, #0f172a 100%);
   padding: 14px 18px;
@@ -45,12 +46,11 @@ header {
   gap: 12px;
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
-  position: relative;
   z-index: 10;
 }
 
 .header-left h1 {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.03em;
   background: linear-gradient(90deg, #fff, #93c5fd);
@@ -60,7 +60,7 @@ header {
 }
 
 .header-left p {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -90,7 +90,6 @@ header {
   color: #fff;
 }
 
-/* ===== Main layout ===== */
 .main {
   flex: 1;
   display: flex;
@@ -105,9 +104,8 @@ header {
   background: #0f172a;
 }
 
-/* ===== Sidebar ===== */
 .sidebar {
-  width: 380px;
+  width: 400px;
   max-width: 100%;
   background: var(--card);
   border-left: 1px solid var(--border);
@@ -119,11 +117,11 @@ header {
 }
 
 .filters {
-  padding: 12px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
   background: var(--bg-soft);
 }
 
@@ -131,9 +129,9 @@ header {
   background: var(--bg);
   border: 1px solid var(--border);
   color: var(--text);
-  padding: 6px 12px;
+  padding: 5px 11px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.18s ease;
@@ -159,22 +157,18 @@ header {
   scrollbar-color: var(--border) transparent;
 }
 
-.list::-webkit-scrollbar {
-  width: 6px;
-}
-
+.list::-webkit-scrollbar { width: 6px; }
 .list::-webkit-scrollbar-thumb {
   background: var(--border);
   border-radius: 3px;
 }
 
-/* ===== Spot cards ===== */
 .spot-card {
   background: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 14px;
-  margin-bottom: 10px;
+  padding: 13px;
+  margin-bottom: 9px;
   cursor: pointer;
   transition: all 0.2s ease;
   position: relative;
@@ -211,21 +205,19 @@ header {
 }
 
 .spot-card h3 {
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 650;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
 }
 
-.spot-card h3 span.name {
-  flex: 1;
-}
+.spot-card h3 .name { flex: 1; }
 
 .badge {
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   padding: 3px 7px;
   border-radius: 6px;
   font-weight: 700;
@@ -246,63 +238,79 @@ header {
 }
 
 .badge.photo {
-  background: rgba(249, 115, 22, 0.2);
+  background: var(--photo-soft);
   color: #fdba74;
 }
 
-.stars-row {
+.badge.alpine {
+  background: var(--alpine-soft);
+  color: #c4b5fd;
+}
+
+.meta-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin: 6px 0 8px;
-}
-
-.stars {
-  color: var(--gold);
-  font-size: 0.95rem;
-  letter-spacing: 1.5px;
-}
-
-.stars .empty {
-  color: #475569;
-}
-
-.rating-label {
+  margin: 5px 0 7px;
   font-size: 0.72rem;
   color: var(--muted);
 }
 
+.stars {
+  color: var(--gold);
+  font-size: 0.9rem;
+  letter-spacing: 1.2px;
+}
+
+.stars .empty { color: #475569; }
+
+.diff {
+  background: #1e293b;
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.height {
+  color: #94a3b8;
+}
+
 .spot-card p {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--muted);
   line-height: 1.45;
 }
 
 .tip {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: #86efac;
-  margin-top: 8px;
-  padding: 7px 10px;
+  margin-top: 7px;
+  padding: 6px 9px;
   background: var(--success-soft);
   border-radius: 8px;
   border-left: 3px solid var(--success);
 }
 
-/* ===== Legend ===== */
+.alpine-tip {
+  color: #c4b5fd;
+  background: var(--alpine-soft);
+  border-left-color: var(--alpine);
+}
+
 .legend {
-  padding: 11px 14px;
-  font-size: 0.72rem;
+  padding: 10px 14px;
+  font-size: 0.7rem;
   color: var(--muted);
   border-top: 1px solid var(--border);
   background: var(--bg-soft);
   line-height: 1.5;
 }
 
-.legend strong {
-  color: var(--gold);
-}
+.legend strong { color: var(--gold); }
 
-/* ===== Leaflet overrides ===== */
 .leaflet-popup-content-wrapper {
   background: var(--card);
   color: var(--text);
@@ -311,14 +319,12 @@ header {
   border: 1px solid var(--border);
 }
 
-.leaflet-popup-tip {
-  background: var(--card);
-}
+.leaflet-popup-tip { background: var(--card); }
 
 .leaflet-popup-content {
-  margin: 13px 15px;
-  min-width: 200px;
-  font-size: 0.88rem;
+  margin: 12px 14px;
+  min-width: 210px;
+  font-size: 0.86rem;
 }
 
 .leaflet-popup-close-button {
@@ -329,26 +335,32 @@ header {
 
 .popup-title {
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.98rem;
   margin-bottom: 4px;
 }
 
 .popup-stars {
   color: var(--gold);
-  margin: 5px 0;
+  margin: 4px 0;
   letter-spacing: 1px;
 }
 
+.popup-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
 .popup-desc {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--muted);
   margin-top: 4px;
 }
 
 .popup-tip {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: #86efac;
-  margin-top: 8px;
+  margin-top: 7px;
   padding-top: 6px;
   border-top: 1px solid var(--border);
 }
@@ -365,35 +377,24 @@ header {
   font-size: 10px !important;
 }
 
-.leaflet-control-attribution a {
-  color: #93c5fd !important;
-}
+.leaflet-control-attribution a { color: #93c5fd !important; }
 
-/* ===== Mobile ===== */
 @media (max-width: 820px) {
-  .main {
-    flex-direction: column;
-  }
+  .main { flex-direction: column; }
 
   .sidebar {
     width: 100%;
-    height: 44%;
+    height: 46%;
     border-left: none;
     border-top: 1px solid var(--border);
     box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.3);
   }
 
-  #map {
-    height: 56%;
-  }
+  #map { height: 54%; }
 
-  header {
-    padding: 12px 14px;
-  }
+  header { padding: 11px 14px; }
 
-  .header-left h1 {
-    font-size: 1.05rem;
-  }
+  .header-left h1 { font-size: 1.02rem; }
 }
 
 @media (max-width: 400px) {
