@@ -161,6 +161,50 @@ header {
   display: none;
 }
 
+.cityfilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0 12px 8px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  max-height: 88px;
+  overflow-y: auto;
+}
+
+.cityfilters .filter-label {
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.cityfilters button {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.cityfilters button:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.cityfilters button.active {
+  background: #0ea5e9;
+  border-color: #0ea5e9;
+  color: #fff;
+}
+
+
 .filters button,
 .subfilters button {
   border: 1px solid var(--border);
