@@ -1,223 +1,251 @@
-/* Kyrgyzstan Photo & Travel Map — expanded */
+/* Kyrgyzstan full map + food tabs + account */
+const STORAGE_KEY = "kg_map_user_v1";
+
 const i18n = {
   en: {
     title: "📸 Kyrgyzstan",
-    subtitle: "Photo zones • Peaks • Lakes • Cities • Food — full country guide",
-    legend: "<strong>Mobile ★</strong> = phone-camera friendliness (1 hard · 5 easy) · Filters: City · Photo · Nature · Alpine · Food",
+    subtitle: "Photo • Peaks • Nature • Food — full country",
+    legend: "<strong>Mobile ★</strong> 1=hard · 5=phone-friendly · Open a tab to hide the rest · 👤 account = favourites & tips",
     filters: { all: "All", city: "City", photo: "Photo", nature: "Nature", alpine: "Alpine", food: "Food" },
+    foodSubs: {
+      all: "All food",
+      traditional: "Traditional",
+      shawarma: "Shawarma",
+      pizza: "Pizza",
+      rolls: "Rolls / sushi",
+      cafe: "Cafe / coffee",
+      dessert: "Dessert",
+      market: "Market food"
+    },
     mobileLabel: "mobile",
     badge: { city: "city", nature: "nature", photo: "photo", alpine: "alpine", food: "food" },
-    spots: {
-      // ——— Bishkek city ———
-      1: { name: "Ala-Too Square", desc: "Main square of Bishkek: Manas statue, huge flagpole, Historical Museum, government buildings. Classic first stop. Open space with Ala-Too range visible on clear days.", tip: "Best at golden hour or during the hourly flag ceremony. Very wide — phones handle it easily. Night lights also work well." },
-      2: { name: "Oak Park (Dubovy Park)", desc: "Central park with oak alleys, outdoor sculpture garden and quiet paths. Soft, filtered light ideal for portraits and relaxed walking shots.", tip: "Go in the morning or late afternoon. Tree canopy makes mobile portraits look professional." },
-      3: { name: "Victory Square", desc: "Yurt-shaped monumental complex and eternal flame. Strong geometric lines and solemn atmosphere.", tip: "Evening illumination adds drama. Good contrast for black-and-white phone shots." },
-      4: { name: "Panfilov Park & Ferris Wheel", desc: "Green park in the centre with a Ferris wheel that gives elevated views over the city and toward the mountains.", tip: "Ride the wheel near sunset for unique city + peaks frames. Steady the phone on the cabin rail." },
-      5: { name: "Osh Bazaar (Bishkek)", desc: "The main market: spices, dried fruits, meat, clothes, chaos and colour. Best street-photography location in the capital.", tip: "Go early. Mixed shade and bright stalls — use HDR or tap to expose for faces. Ask before close portraits." },
-      6: { name: "South hills / Chon-Aryk viewpoints", desc: "Hills south of the city with full panoramas of Bishkek and the Ala-Too wall behind it.", tip: "Sunrise and sunset are spectacular. Completely open — 5★ for phones. Bring a light jacket." },
-      7: { name: "Chunkurchak", desc: "Mountain area ~40–50 min south of Bishkek. Ridges, ski base in winter, hiking and viewpoints in summer.", tip: "Clear days give sharp city + mountain layers. Easy access by car or taxi." },
-      25: { name: "State Historical Museum", desc: "Main museum on Ala-Too Square. Archaeology, ethnography and modern history of Kyrgyzstan under one roof.", tip: "Combine with the square. Some halls are dim — phone photos of objects may need higher ISO or careful framing." },
-      26: { name: "Bishkek Central Mosque", desc: "Large modern mosque with striking white architecture and minarets. One of the most photogenic buildings in the city.", tip: "Dress modestly. Exterior is excellent for phones; interior may have restrictions. Soft morning light is best." },
-      27: { name: "Frunze Museum", desc: "House-museum dedicated to Mikhail Frunze. Small, atmospheric Soviet-era interiors.", tip: "Quick 30–40 min visit. Limited light inside — phones struggle a bit (3★)." },
-      61: { name: "Philharmonic & Opera area", desc: "Soviet monumental architecture, fountains and open plazas around the Philharmonic. Good for city geometry shots.", tip: "Evening fountains and warm lights photograph well on mobile." },
-      62: { name: "Atatürk Park", desc: "Large park with lake, walking paths and mountain views on clear days. Quieter than the centre.", tip: "Good for relaxed nature-in-city photos and golden-hour walks." },
-
-      // ——— Bishkek food ———
-      21: { name: "Cafe Faiza", desc: "Legendary local canteen-style place. Lagman, plov, manty, samsa, shorpo. Huge portions, very local prices. The classic first Kyrgyz meal in Bishkek.", tip: "Lunch is peak time — expect a short queue. Cash often preferred. No alcohol. Perfect for authentic atmosphere shots too." },
-      22: { name: "Navat", desc: "Popular traditional restaurant chain. Beshbarmak, plov, kuurdak, ethno décor, sometimes live music. Several branches in the centre.", tip: "Good for groups and first-time visitors. Décor is photogenic. Mid-range prices." },
-      23: { name: "Supara Ethno Complex", desc: "Ethno complex south of the centre: yurts, national cuisine, cultural shows, crafts. Strong tourist experience combined with food.", tip: "Book if possible, especially evenings. Great for photos of yurts + mountains. Combine with a short trip out of the city." },
-      24: { name: "SIERRA Coffee", desc: "Reliable cafe chain for coffee, breakfast, brunch and light meals. Comfortable, Wi‑Fi, several locations.", tip: "Useful laptop / planning stop between sightseeing. Food is Western-friendly." },
-      63: { name: "Frunze Restaurant", desc: "Modern Kyrgyz fine dining. Traditional ingredients with contemporary technique. One of the city’s more upscale dinner addresses.", tip: "Reserve for dinner. Beautiful plating — good for detail food photos if lighting allows." },
-      64: { name: "Arzu / similar modern cafes", desc: "Modern cafe style with Kyrgyz and international dishes. Comfortable for mixed groups and daytime meals.", tip: "Good middle ground between local canteens and fine dining." },
-      65: { name: "Chicken Star", desc: "Popular Korean-style cafe/restaurant on Erkindik. Casual, good for groups, sometimes events.", tip: "Evening atmosphere. Solid option when you want a break from lagman." },
-      66: { name: "Kulikovsky / dessert cafes", desc: "Local confectionery and cafe chain. Cakes, coffee, quick sweet stop.", tip: "Easy for a break. Several branches across the city." },
-      67: { name: "InLavash / fast local", desc: "Quick lavash, shawarma-style and fast local food. Budget, open late in some spots.", tip: "Useful after evening walks or late arrival." },
-
-      // ——— Ala-Archa ———
-      8: { name: "Ala-Archa Alplager (base)", desc: "Main base of Ala-Archa National Park ~2100 m. River, spruce forest, cafes, lodging, start of all major trails. Dramatic mountain walls right above you.", tip: "Easiest access from Bishkek (~40–50 min). Wide valley shots are perfect for phones. Pay park entrance." },
-      9: { name: "Ak-Sai Waterfall", desc: "Popular day hike (~3–4 h round trip depending on pace). Forest, open meadows, cascade around 2800–2900 m.", tip: "Daylight is strong — phones do well. Classic stop; can be busy on weekends." },
-      10: { name: "Broken Heart Rock (Ala-Archa)", desc: "Iconic split rock formation on the way to / near Ak-Sai trail. One of the most photographed landmarks in the park.", tip: "Mid-morning or late afternoon side light. Excellent composition for phones." },
-      11: { name: "Ala-Archa River Trail", desc: "Easy riverside walk from the alplager with wide valley views. Suitable for families and casual visitors.", tip: "Open, bright, simple framing — top mobile-friendly nature spot near the city." },
-      12: { name: "Racek Hut (Ratsek)", desc: "Legendary climbers’ hut ~3350–3400 m at the edge of the Ak-Sai glacier. Base for most technical peaks in the cirque.", tip: "Overnight recommended for alpine starts. Views of Korona, Free Korea, Semenov. Glacier travel beyond — experience needed." },
-      13: { name: "Korona Hut", desc: "Higher metal hut ~3800 m on the Ak-Sai moraine. Staging point for the Korona towers.", tip: "Glacier approach from Racek. Crampons and rope often required. Serious alpine environment." },
-      14: { name: "Peak Uchitel (Teacher)", desc: "~4530 m. Classic 1B training peak. Steep but non-technical for experienced hikers/climbers. Big views over the whole cirque.", tip: "Usually climbed from Racek. Excellent acclimatisation before harder objectives." },
-      15: { name: "Peak Boks (Box)", desc: "~4240 m. Glacier + scree gully. Grade roughly 1B–2A. Close views of Free Korea and Korona.", tip: "Day climb from Racek in good conditions. Watch loose rock in the gully." },
-      16: { name: "Peak Korona (Crown)", desc: "Six rock towers; highest around 4860 m. The signature peak of Ala-Archa. Routes range from moderate to very hard (2A–6A).", tip: "Most parties use Korona hut. Glacier + rock. Technical for the higher towers." },
-      17: { name: "Peak Free Korea", desc: "~4740–4777 m. Famous for its steep north face. Serious alpine climbing (often 5A–6A).", tip: "Experienced climbers only. Approach from Racek / glacier." },
-      18: { name: "Peak Semenov-Tian-Shansky", desc: "Highest summit in the Ala-Archa massif ~4895 m. Long, serious routes from the Ak-Sai / Korona side.", tip: "Expedition-style objective. Not a day trip from the alplager." },
-      19: { name: "Adygene valley", desc: "Quieter side valley west of the main Ala-Archa gorge. Lake area, forests, Peak Adygene (~4350 m, about 1B).", tip: "Less crowded than Ak-Sai. Good for hiking and calmer photography." },
-      20: { name: "Ak-Sai glacier viewpoint", desc: "Moraine and glacier edge near Racek and higher. Ice, crevasses and the full peak amphitheatre.", tip: "Strong landscape photo zone. Stay away from active crevasse zones unless equipped and experienced." },
-
-      // ——— Issyk-Kul north ———
-      28: { name: "Cholpon-Ata beach & Rukh Ordo", desc: "Main resort strip on the north shore. Beach, open-air cultural centre Rukh Ordo, mountains across the lake. Classic Issyk-Kul postcard.", tip: "Sunrise over the water is outstanding on phones. Evenings can be crowded in high season." },
-      29: { name: "Cholpon-Ata petroglyphs", desc: "Open-air museum of Bronze/Iron Age rock carvings (Saka and later) with the lake and mountains as backdrop.", tip: "Morning light for the stones. Wide shots + close details of animals and hunters." },
-      30: { name: "Grigorievka Gorge", desc: "Northern shore valley: river, spruce, alpine meadows, yurts in summer. Very popular day trip from the shore resorts.", tip: "Easy road access. Strong greens and mountain walls — phones love it." },
-      31: { name: "Semenovka Gorge", desc: "Next valley east of Grigorievka. Waterfalls, denser forest, higher meadows. Slightly quieter.", tip: "Combine both gorges in one day if you have a car. Good waterfall detail shots." },
-      68: { name: "Bosteri / north shore resorts", desc: "Resort area east of Cholpon-Ata. Beaches, hotels, evening promenades in season.", tip: "Sunset lake shots. Can be lively and noisy in July–August." },
-
-      // ——— Karakol & east ———
-      32: { name: "Karakol town", desc: "Main town of eastern Issyk-Kul. Base for Jeti-Oguz, Altyn-Arashan, high treks. Wooden architecture, Dungan and Russian heritage, lively bazaar.", tip: "Walk the old centre. Street photography is rewarding; mornings are quieter." },
-      33: { name: "Holy Trinity Cathedral (Karakol)", desc: "Colourful wooden Orthodox cathedral, one of the most photographed buildings in Karakol.", tip: "Soft exterior light. Respect services if you enter. Phones handle the colours well." },
-      34: { name: "Dungan Mosque (Karakol)", desc: "Unique wooden mosque built by Dungan (Hui) craftsmen in Chinese style, traditionally without nails.", tip: "Excellent architectural details for mobile close-ups. Modest dress." },
-      35: { name: "Jeti-Oguz (Seven Bulls)", desc: "Famous red sandstone ridge near Karakol. The ‘Seven Bulls’ and surrounding cliffs are an Issyk-Kul icon.", tip: "Late afternoon light turns the rock deep red-orange. Very phone-friendly." },
-      36: { name: "Broken Heart (Jeti-Oguz)", desc: "Heart-shaped red rock next to the Seven Bulls formation. Classic postcard angle.", tip: "Same light as the Seven Bulls. Easy walk from the viewpoint area." },
-      37: { name: "Skazka Canyon (Fairy Tale)", desc: "Colourful eroded canyon on the southern shore. Towers, ridges and bands of red, orange and yellow sandstone.", tip: "Golden hour is magical. Completely open terrain — 5★ mobile. Wear sturdy shoes." },
-      38: { name: "Barskoon valley & waterfalls", desc: "Valley on the south shore with waterfalls and Soviet-era monuments. Road continues toward high passes (e.g. toward Arabel).", tip: "Easy roadside stops. Good for cascading water and valley depth shots." },
-      39: { name: "Altyn-Arashan", desc: "Hot-springs valley above Karakol. Hot pools, peaks, overnight guesthouses and yurts. Access by rugged 4WD or on foot.", tip: "Combine soaking with mountain photography. Weather changes fast; pack layers." },
-      40: { name: "Karakol valley / Kök-Jayik", desc: "Mountain valley and ski area above Karakol. Summer meadows and wide alpine views; winter slopes.", tip: "Clear weather gives excellent phone panoramas. Popular for day hikes." },
-      69: { name: "Przhevalsky Museum (Karakol)", desc: "Museum dedicated to explorer Nikolai Przhevalsky, with park and monument. Quiet historical stop.", tip: "Combine with a town walk. Gardens are pleasant for soft photos." },
-
-      // ——— Issyk-Kul food ———
-      59: { name: "Karakol ashlyanfu", desc: "Local must-eat: cold Dungan noodle dish with starch jelly, vinegar, garlic and spices. Sold in small cafes and market stalls, especially in the morning.", tip: "Try it for breakfast. Very local, cheap, photogenic bowls." },
-      70: { name: "Karakol lagman & Uyghur cafes", desc: "Hand-pulled lagman and other Uyghur/Dungan dishes. Hearty, authentic, widely available in town.", tip: "Ask locals for their favourite small cafe — quality varies by place." },
-      71: { name: "Issyk-Kul lakeside cafes", desc: "Fish (when available), lagman, shashlik and simple lakeside meals along the north and south shores.", tip: "Sunset dinners by the water. Quality is uneven — choose busier places." },
-
-      // ——— Central Kyrgyzstan ———
-      41: { name: "Song-Kul lake", desc: "High alpine lake at ~3016 m. Endless meadows, horses, yurts, 360° mountains. The classic image of nomadic Kyrgyzstan.", tip: "Sunrise and sunset reflections are unforgettable. Completely open — perfect for phones. Nights are cold even in summer." },
-      42: { name: "Song-Kul yurt camps", desc: "Stay with shepherds or organised camps. Milky Way, horses at dusk, fresh dairy, silence.", tip: "Night sky is exceptional. Bring a warm sleeping bag and a power bank. Ask before photographing people closely." },
-      43: { name: "Kochkor", desc: "Gateway town to Song-Kul. Felt (shyrdak) workshops, small market, homestays, CBT tourism office.", tip: "Good place to buy crafts and arrange transport or horses to the lake." },
-      44: { name: "Tash-Rabat", desc: "Stone caravanserai from roughly the 15th century in a remote high valley. Silk Road atmosphere, dramatic setting.", tip: "Soft morning or evening light. Remote — plan transport and weather carefully." },
-      45: { name: "Naryn", desc: "Mountain town on the Naryn river. Base for Tash-Rabat, central routes and further south.", tip: "River and canyon views around town. Practical overnight stop." },
-      46: { name: "Kel-Suu lake", desc: "Spectacular high lake near the Chinese border. Cliffs, turquoise water, seasonal access and sometimes border-permit requirements.", tip: "Remote and stunning when open. Check current access, permits and road conditions." },
-      72: { name: "Kochkor / Song-Kul food", desc: "Homestay meals: fresh bread, jam, dairy, simple lagman or beshbarmak. On the lake — meals in yurts with shepherds.", tip: "Support local families. Food is simple and hearty; dietary options can be limited." },
-
-      // ——— South: Osh & around ———
-      47: { name: "Sulaiman-Too (Osh)", desc: "UNESCO sacred mountain rising from the centre of Osh. Caves, viewpoints, museum, pilgrimage sites. Panoramas over the city and Fergana valley.", tip: "Climb for the view. Strong photo zone. Respect religious sites and modest dress." },
-      48: { name: "Osh Jayma Bazaar", desc: "One of the largest and liveliest markets in Central Asia. Spices, produce, livestock areas, clothes, chaos and colour.", tip: "Go early. HDR helps. Ask before portraits. Excellent street photography." },
-      49: { name: "Uzgen Minaret & mausoleums", desc: "11th–12th century Karakhanid brick architecture: minaret and cluster of mausoleums. Important historical stop between Osh and the east.", tip: "Clear morning light on the brick. Quiet compared with Osh." },
-      50: { name: "Arslanbob", desc: "Huge walnut forest, waterfalls, village life in the south. Classic overnight destination for nature and culture.", tip: "Forest light is soft and beautiful. Trails can be muddy after rain." },
-      51: { name: "Arslanbob Big Waterfall", desc: "Main cascade in the walnut-forest area. Popular short hike from the village.", tip: "Spray and green frame well on phones. Can be slippery near the water." },
-      73: { name: "Osh city centre & mosques", desc: "Busy southern city with a different feel from Bishkek. Mix of markets, Soviet and newer architecture, strong Uzbek cultural influence.", tip: "Sulaiman-Too + bazaar fill most of a day. Evenings are lively." },
-
-      // ——— South food ———
-      60: { name: "Osh plov & market food", desc: "Southern-style plov, shorpo, samsa and other market food around Jayma Bazaar. Richer and often spicier than northern versions.", tip: "Eat where locals queue. Plov is often ready at midday." },
-      74: { name: "Osh chaikhanas & lagman", desc: "Tea houses and small cafes serving lagman, manti and kebabs. Everyday southern Kyrgyz / Uzbek food culture.", tip: "Look for busy local places rather than pure tourist spots." },
-      75: { name: "Arslanbob homestay meals", desc: "Village home cooking: bread, jam, eggs, simple lagman or fried dishes, walnuts and honey in season.", tip: "Part of the stay experience. Inform hosts about diet in advance if needed." },
-
-      // ——— Alay / Peak Lenin ———
-      52: { name: "Peak Lenin base camp area", desc: "Alay region. Base camps for Peak Lenin (7134 m) on a vast high plateau with enormous mountain views.", tip: "Acclimatise properly. Landscape scale is huge — phones capture the width well; long lenses help for the summit." },
-      53: { name: "Peak Lenin (7134 m)", desc: "One of the most accessible 7000 m peaks in the world. Classic snow mountain of the Pamir / Trans-Alay.", tip: "Full expedition. Guides, experience and proper gear required. Not a trek." },
-      54: { name: "Sary-Mogol & Alay valley", desc: "Wide high valley with yurts, pastures and clear views toward Peak Lenin and the Trans-Alay range. Strong Pamir feel.", tip: "Open space and dramatic light. Excellent phone panoramas. Basic services in villages." },
-      76: { name: "Tulpar-Kol / Lenin viewpoint lakes", desc: "Small lakes and viewpoints in the Peak Lenin area used by trekkers and climbers for acclimatisation and photos.", tip: "Reflections of the big peak when the wind is calm. Cold and exposed." },
-
-      // ——— West & north of Bishkek ———
-      55: { name: "Sary-Chelek", desc: "UNESCO biosphere reserve. Turquoise mountain lake, dense forests, quieter and greener than Issyk-Kul. Multi-day trip from the main road.", tip: "Boat or shoreline walks. Colours are exceptional. Plan logistics — it is not a quick stop." },
-      56: { name: "Toktogul reservoir", desc: "Large reservoir on the main road south. Cliffs, water and long views. Useful scenic break on the Bishkek–Osh journey.", tip: "Roadside viewpoints. Good for wide landscape phone shots." },
-      57: { name: "Burana Tower", desc: "11th-century minaret near Tokmok, remains of the city of Balasagun, and a field of balbals (ancient stone figures). Easy day trip from Bishkek.", tip: "Climb the tower for steppe views. Combine with a short museum visit. Very accessible." },
-      58: { name: "Boom Gorge", desc: "Dramatic canyon on the highway from Bishkek to Issyk-Kul. Steep rock walls and the river far below.", tip: "Short safe stops only — busy road. Good for quick canyon frames." },
-      77: { name: "Konek / Kegety / other valleys", desc: "Several valleys south and southeast of Bishkek (Kegety, Issyk-Ata, etc.) with gorges, waterfalls and day-hike options.", tip: "Good alternatives when Ala-Archa is crowded. Check road conditions after rain." },
-
-      // ——— Extra photo / nature ———
-      78: { name: "South shore Issyk-Kul quiet beaches", desc: "Less developed stretches of the southern shore. Pebble beaches, open water, fewer hotels than the north.", tip: "Sunset and empty-beach shots. Wind can be strong — protect the phone." },
-      79: { name: "Kyzyl-Tuu / eagle hunting demos", desc: "Village area known for traditional eagle hunting demonstrations for visitors (seasonal / by arrangement).", tip: "Powerful photo subject. Always ask permission and agree terms with the hunters." },
-      80: { name: "Suusamyr valley", desc: "High valley on the way toward the south / Toktogul. Wide pastures, yurts in summer, big sky.", tip: "Road trip scenery. Good for landscape phone work from viewpoints." }
-    }
+    accTitle: "Your account",
+    accIntro: "Save favourites and interests. Data stays only on this device (no server).",
+    accName: "Your name",
+    accInt: "What do you like?",
+    accSave: "Save profile",
+    accHello: "Hi, {name}!",
+    accMeta: "{n} favourites · interests saved",
+    accFav: "★ My favourites",
+    accRec: "✨ Recommended for you",
+    accReset: "Reset profile",
+    accBar: "Signed in as",
+    empty: "Nothing in this tab.",
+    recEmpty: "Add interests or favourites to get recommendations.",
+    spots: {}
   },
   ru: {
     title: "📸 Кыргызстан",
-    subtitle: "Фотозоны • Пики • Озёра • Города • Еда — гид по всей стране",
-    legend: "<strong>★ мобильная</strong> = удобство для телефона (1 сложно · 5 легко) · Фильтры: Город · Фото · Природа · Альп · Еда",
+    subtitle: "Фото • Пики • Природа • Еда — вся страна",
+    legend: "<strong>★ моб.</strong> 1=сложно · 5=удобно для телефона · Вкладка скрывает остальное · 👤 аккаунт = избранное",
     filters: { all: "Все", city: "Город", photo: "Фото", nature: "Природа", alpine: "Альп", food: "Еда" },
+    foodSubs: {
+      all: "Вся еда",
+      traditional: "Традиционная",
+      shawarma: "Шаурма",
+      pizza: "Пицца",
+      rolls: "Роллы / суши",
+      cafe: "Кафе / кофе",
+      dessert: "Десерты",
+      market: "Еда с базара"
+    },
     mobileLabel: "моб.",
     badge: { city: "город", nature: "природа", photo: "фото", alpine: "альп", food: "еда" },
-    spots: {
-      1: { name: "Площадь Ала-Тоо", desc: "Главная площадь Бишкека: Манас, огромный флагшток, Исторический музей, госучреждения. Классическая первая остановка. В ясную погоду виден хребет Ала-Тоо.", tip: "Лучше на золотой час или во время церемонии флага. Очень открытое пространство — телефону легко. Ночная подсветка тоже хороша." },
-      2: { name: "Дубовый парк", desc: "Центральный парк с дубовыми аллеями, садом скульптур и тихими дорожками. Мягкий рассеянный свет — идеален для портретов.", tip: "Утро или поздний день. Крона деревьев делает мобильные портреты «дороже»." },
-      3: { name: "Площадь Победы", desc: "Монументальный комплекс в форме юрты и Вечный огонь. Сильная геометрия и торжественная атмосфера.", tip: "Вечерняя подсветка добавляет драмы. Хороший контраст для ч/б на телефоне." },
-      4: { name: "Парк Панфилова и колесо", desc: "Зелёный парк в центре с колесом обозрения — виды на город и горы.", tip: "Катайтесь ближе к закату. Телефон можно слегка опереть о бортик кабины." },
-      5: { name: "Ошский базар (Бишкек)", desc: "Главный рынок: специи, сухофрукты, мясо, одежда, хаос и цвет. Лучшее место для уличной съёмки в столице.", tip: "Идите рано. Смешанная тень и яркие прилавки — HDR или экспонируйте по лицам. Спрашивайте перед крупными портретами." },
-      6: { name: "Южные холмы / Чон-Арык", desc: "Холмы к югу от города с полной панорамой Бишкека и стены Ала-Тоо.", tip: "Рассвет и закат. Полностью открыто — 5★ для телефона. Возьмите лёгкую куртку." },
-      7: { name: "Чункурчак", desc: "Горная зона ~40–50 мин к югу от Бишкека. Хребты, зимой база, летом треккинг и смотровые.", tip: "В ясную погоду резкие слои города и гор. Легко доехать на машине/такси." },
-      25: { name: "Исторический музей", desc: "Главный музей на Ала-Тоо. Археология, этнография и новейшая история Кыргызстана.", tip: "Совмещайте с площадью. В некоторых залах темновато — для экспонатов телефону может не хватить света." },
-      26: { name: "Центральная мечеть", desc: "Большая современная мечеть с выразительной белой архитектурой и минаретами. Одно из самых фотогеничных зданий города.", tip: "Скромная одежда. Фасад отлично снимается на телефон; внутри могут быть ограничения. Лучше мягкий утренний свет." },
-      27: { name: "Музей Фрунзе", desc: "Дом-музей Михаила Фрунзе. Небольшие атмосферные интерьеры советской эпохи.", tip: "Визит на 30–40 мин. Внутри мало света — телефону сложнее (3★)." },
-      61: { name: "Филармония и район театра", desc: "Советская монументальная архитектура, фонтаны и площади у Филармонии. Геометрия города.", tip: "Вечерние фонтаны и тёплый свет хорошо ловятся телефоном." },
-      62: { name: "Парк Ататюрка", desc: "Большой парк с озером, дорожками и видами на горы в ясную погоду. Тише центра.", tip: "Спокойные «природные» кадры в городе и прогулки на золотой час." },
-
-      21: { name: "Кафе «Фаиза»", desc: "Легендарная столовая. Лагман, плов, манты, самса, шорпо. Огромные порции, очень местные цены. Классика первого кыргызского обеда в Бишкеке.", tip: "Обед — час пик, бывает очередь. Часто удобнее наличные. Без алкоголя. Атмосфера тоже фотогенична." },
-      22: { name: "Нават", desc: "Популярная сеть традиционных ресторанов. Бешбармак, плов, куурдак, этно-декор, иногда живая музыка. Несколько филиалов в центре.", tip: "Удобно для компаний и первого визита. Интерьер фотогеничен. Средний чек." },
-      23: { name: "Этнокомплекс «Супара»", desc: "Этнокомплекс к югу от центра: юрты, национальная кухня, программа, ремёсла. Сильный туристический опыт + еда.", tip: "Лучше бронировать, особенно вечер. Юрты на фоне гор — отличные кадры." },
-      24: { name: "SIERRA Coffee", desc: "Надёжная сеть кофеен: кофе, завтраки, бранчи, лёгкая еда. Удобно, Wi‑Fi, несколько точек.", tip: "Остановка между осмотром достопримечательностей. Еда ближе к западному формату." },
-      63: { name: "Ресторан Frunze", desc: "Современная кыргызская кухня высокого уровня. Традиционные продукты в современной подаче. Один из более «вечерних» адресов города.", tip: "Бронируйте ужин. Красивая подача — можно снять детали, если позволяет свет." },
-      64: { name: "Arzu и похожие кафе", desc: "Современный формат кафе с кыргызскими и международными блюдами. Удобно для смешанных компаний и дневных приёмов пищи.", tip: "Золотая середина между столовыми и fine dining." },
-      65: { name: "Chicken Star", desc: "Популярное кафе/ресторан в корейском стиле на Эркиндике. Неформально, удобно для компаний, иногда мероприятия.", tip: "Вечерняя атмосфера. Хороший вариант, когда хочется перерыва от лагмана." },
-      66: { name: "Kulikovsky / десертные кафе", desc: "Местная сеть кондитерских и кафе. Торты, кофе, быстрый сладкий перерыв.", tip: "Лёгкая остановка. Несколько филиалов по городу." },
-      67: { name: "InLavash / быстрая еда", desc: "Быстрый лаваш, шаурма и локальный фастфуд. Бюджетно, в некоторых точках допоздна.", tip: "После вечерних прогулок или позднего приезда." },
-
-      8: { name: "Ала-Арча Альплагерь", desc: "Главная база нацпарка Ала-Арча ~2100 м. Река, еловый лес, кафе, жильё, начало всех основных троп. Стены гор прямо над головой.", tip: "Легче всего из Бишкека (~40–50 мин). Широкие кадры долины — идеальны для телефона. Вход в парк платный." },
-      9: { name: "Водопад Ак-Сай", desc: "Популярный дневной поход (~3–4 ч туда-обратно). Лес, луга, каскад около 2800–2900 м.", tip: "Дневной свет сильный — телефон справляется. Классика; в выходные бывает людно." },
-      10: { name: "Скала «Разбитое сердце» (Ала-Арча)", desc: "Знаменитая расколотая скала на тропе к Ак-Саю. Одна из самых снимаемых точек парка.", tip: "Боковой свет в середине утра или ближе к вечеру. Отличная композиция для телефона." },
-      11: { name: "Тропа вдоль реки Ала-Арча", desc: "Лёгкая прогулка от альплагеря вдоль реки с широкими видами долины. Подходит семьям.", tip: "Открыто, светло, простой кадр — топ мобильной природы у города." },
-      12: { name: "Хижина Рацека", desc: "Легендарная альпинистская хижина ~3350–3400 м у края ледника Ак-Сай. База под большинство вершин цирка.", tip: "Ночёвка перед выходами. Виды на Корону, Свободную Корею, Семёнова. Дальше — ледник, нужен опыт." },
-      13: { name: "Хижина Короны", desc: "Выше ~3800 м на морене Ак-Сай. Старт под башни Короны.", tip: "Ледниковый подход от Рацека. Часто кошки и верёвка. Серьёзная альпийская среда." },
-      14: { name: "Пик Учитель", desc: "~4530 м. Классика 1Б. Круто, но для подготовленных не технично. Большие виды на весь цирк.", tip: "Обычно от Рацека. Отличная акклиматизация перед более сложными целями." },
-      15: { name: "Пик Бокс", desc: "~4240 м. Ледник + осыпной кулуар. Примерно 1Б–2А. Близкие виды на Свободную Корею и Корону.", tip: "Дневной выход от Рацека в хорошую погоду. Осторожно с камнями в кулуаре." },
-      16: { name: "Пик Корона", desc: "Шесть скальных башен; высшая ~4860 м. Символ Ала-Арчи. Маршруты от средних до очень сложных (2А–6А).", tip: "Чаще через хижину Короны. Ледник + скалы. Технично на верхних башнях." },
-      17: { name: "Пик Свободная Корея", desc: "~4740–4777 м. Знаменит крутой северной стеной. Серьёзный альпинизм (часто 5А–6А).", tip: "Только для опытных. Подход от Рацека / ледника." },
-      18: { name: "Пик Семёнова-Тян-Шанского", desc: "Высшая точка массива Ала-Арча ~4895 м. Длинные серьёзные маршруты со стороны Ак-Сая / Короны.", tip: "Экспедиционный формат. Не дневной выход от альплагеря." },
-      19: { name: "Ущелье Адыгене", desc: "Более тихое боковое ущелье западнее основной Ала-Арчи. Озеро, лес, пик Адыгене (~4350 м, около 1Б).", tip: "Меньше людей, чем на Ак-Сае. Хорошо для треккинга и спокойных фото." },
-      20: { name: "Смотровая на ледник Ак-Сай", desc: "Морена и край ледника у Рацека и выше. Лёд, трещины и полный амфитеатр вершин.", tip: "Сильная пейзажная зона. Не подходите к активным трещинам без снаряжения и опыта." },
-
-      28: { name: "Чолпон-Ата и Рух Ордо", desc: "Главная курортная полоса северного берега. Пляж, культурный центр Рух Ордо, горы через озеро. Классическая открытка Иссык-Куля.", tip: "Рассвет над водой — отличный кадр на телефон. Вечерами в сезон людно." },
-      29: { name: "Петроглифы Чолпон-Аты", desc: "Открытый музей наскальных рисунков бронзового/железного века (саки и позже) на фоне озера и гор.", tip: "Утренний свет по камням. Общие планы + крупные детали животных и охотников." },
-      30: { name: "Ущелье Григорьевка", desc: "Долина северного берега: река, ели, альпийские луга, летом юрты. Очень популярный день из курортов.", tip: "Лёгкий подъезд. Сильная зелень и стены гор — телефон «любит» это." },
-      31: { name: "Ущелье Семёновка", desc: "Соседняя долина восточнее Григорьевки. Водопады, более густой лес, луга выше. Чуть тише.", tip: "При наличии машины можно совместить оба ущелья. Хорошие детали водопадов." },
-      68: { name: "Бостери / северный берег", desc: "Курортная зона восточнее Чолпон-Аты. Пляжи, отели, вечерние променады в сезон.", tip: "Закаты над озером. В июле–августе шумно и людно." },
-
-      32: { name: "Каракол", desc: "Главный город восточного Иссык-Куля. База для Джети-Огуза, Алтын-Арашана, высокогорных треков. Деревянная архитектура, дунганское и русское наследие, живой базар.", tip: "Гуляйте по старому центру. Утренняя уличная съёмка спокойнее." },
-      33: { name: "Свято-Троицкий собор", desc: "Яркий деревянный православный собор — одно из самых снимаемых зданий Каракола.", tip: "Мягкий свет снаружи. Уважайте службы, если заходите. Цвета телефон берёт хорошо." },
-      34: { name: "Дунганская мечеть", desc: "Уникальная деревянная мечеть дунганских мастеров в китайском стиле, традиционно без гвоздей.", tip: "Отличные архитектурные детали для крупных планов. Скромная одежда." },
-      35: { name: "Джети-Огуз (Семь быков)", desc: "Знаменитый красный скальный гребень у Каракола. «Семь быков» — символ Иссык-Куля.", tip: "Поздний дневной свет делает камень глубоко красно-оранжевым. Очень удобно для телефона." },
-      36: { name: "«Разбитое сердце» (Джети-Огуз)", desc: "Красная скала в форме сердца рядом с Семью быками. Классический открыточный ракурс.", tip: "Тот же свет, что и у Семи быков. Короткая прогулка от смотровой." },
-      37: { name: "Каньон Сказка", desc: "Цветной эродированный каньон на южном берегу. Башни, гребни, полосы красного, оранжевого и жёлтого песчаника.", tip: "Золотой час волшебный. Полностью открытый рельеф — 5★ для мобильной съёмки. Удобная обувь." },
-      38: { name: "Барскоон и водопады", desc: "Долина южного берега с водопадами и советскими памятниками. Дорога ведёт к высоким перевалам.", tip: "Лёгкие остановки у дороги. Хорошо для воды и глубины долины." },
-      39: { name: "Алтын-Арашан", desc: "Долина горячих источников выше Каракола. Купальни, пики, ночёвки в гостевых домах и юртах. Подъезд на жёстком 4WD или пешком.", tip: "Совмещайте купание и горные фото. Погода меняется быстро — слои одежды." },
-      40: { name: "Долина Каракол / Кёк-Джайык", desc: "Горная долина и лыжная зона выше Каракола. Летом луга и широкие виды; зимой склоны.", tip: "В ясную погоду отличные панорамы на телефон. Популярно для дневных походов." },
-      69: { name: "Музей Пржевальского", desc: "Музей исследователя Николая Пржевальского, парк и памятник. Спокойная историческая остановка.", tip: "Совмещайте с прогулкой по городу. Сад приятен для мягких кадров." },
-
-      59: { name: "Ашлянфу в Караколе", desc: "Местный must-eat: холодное дунганское блюдо с крахмальной лапшой/желе, уксусом, чесноком и специями. В маленьких кафе и на рынке, особенно утром.", tip: "Попробуйте на завтрак. Дёшево, локально, миски хорошо смотрятся на фото." },
-      70: { name: "Лагман и уйгурские кафе Каракола", desc: "Лагман ручной тяги и другие уйгурские/дунганские блюда. Сытно, аутентично, много где в городе.", tip: "Спрашивайте у местных любимое маленькое кафе — качество разное." },
-      71: { name: "Кафе у Иссык-Куля", desc: "Рыба (когда есть), лагман, шашлык и простая еда у воды на северном и южном берегах.", tip: "Ужины на закате у озера. Качество разное — выбирайте более людные места." },
-
-      41: { name: "Озеро Сон-Куль", desc: "Высокогорное озеро ~3016 м. Бескрайние луга, лошади, юрты, горы на 360°. Классический образ кочевого Кыргызстана.", tip: "Рассвет и закат с отражениями незабываемы. Полностью открыто — идеально для телефона. Ночи холодные даже летом." },
-      42: { name: "Юртовые лагеря Сон-Куля", desc: "Ночёвка у пастухов или в организованных лагерях. Млечный путь, лошади на закате, свежая молочка, тишина.", tip: "Ночное небо исключительное. Тёплый спальник и пауэрбанк. Спрашивайте перед крупными портретами людей." },
-      43: { name: "Кочкор", desc: "Город-ворота к Сон-Кулю. Мастерские войлока (шырдак), рынок, гостевые дома, офис CBT.", tip: "Удобно купить ремёсла и договориться о транспорте или лошадях к озеру." },
-      44: { name: "Таш-Рабат", desc: "Каменный караван-сарай примерно XV века в глухой высокой долине. Атмосфера Шёлкового пути, драматичный пейзаж.", tip: "Мягкий утренний или вечерний свет. Удалённо — планируйте транспорт и погоду." },
-      45: { name: "Нарын", desc: "Горный город на реке Нарын. База для Таш-Рабата и маршрутов центра.", tip: "Виды реки и каньонов. Практичная ночёвка." },
-      46: { name: "Озеро Кель-Суу", desc: "Эффектное высокогорное озеро у китайской границы. Скалы, бирюза, сезонный доступ и иногда погранразрешения.", tip: "Когда открыто — очень красиво. Проверяйте доступ, пропуска и дорогу." },
-      72: { name: "Еда в Кочкоре и на Сон-Куле", desc: "Еда в гостевых домах: хлеб, варенье, молочка, простой лагман или бешбармак. На озере — еда в юртах у пастухов.", tip: "Поддерживайте местные семьи. Еда простая и сытная; выбор по диете может быть ограничен." },
-
-      47: { name: "Сулайман-Тоо (Ош)", desc: "Священная гора ЮНЕСКО в центре Оша. Пещеры, смотровые, музей, места паломничества. Панорамы города и Ферганской долины.", tip: "Поднимитесь ради вида. Сильная фотозона. Уважайте религиозные места и скромную одежду." },
-      48: { name: "Базар Джайма (Ош)", desc: "Один из крупнейших и живых рынков Центральной Азии. Специи, продукты, скот, одежда, хаос и цвет.", tip: "Идите рано. HDR помогает. Спрашивайте перед портретами. Отличная уличная съёмка." },
-      49: { name: "Узгенский минарет и мавзолеи", desc: "Кирпичная архитектура караханидов XI–XII вв.: минарет и группа мавзолеев. Важная историческая точка между Ошем и востоком.", tip: "Утренний свет по кирпичу. Тише, чем Ош." },
-      50: { name: "Арсланбоб", desc: "Огромный ореховый лес, водопады, сельская жизнь на юге. Классика для ночёвки «природа + культура».", tip: "Лесной свет мягкий и красивый. После дождя тропы бывают грязными." },
-      51: { name: "Большой водопад Арсланбоба", desc: "Главный каскад в зоне орехового леса. Популярный короткий поход от села.", tip: "Брызги и зелень хорошо ловятся телефоном. У воды скользко." },
-      73: { name: "Центр Оша и мечети", desc: "Южный город с другим характером, чем Бишкек. Рынки, советская и новая застройка, сильное узбекское влияние.", tip: "Сулайман-Тоо + базар закрывают большую часть дня. Вечера оживлённые." },
-
-      60: { name: "Плов и еда базара в Оше", desc: "Южный плов, шорпо, самса и другая еда вокруг Джаймы. Часто насыщеннее и острее, чем на севере.", tip: "Ешьте там, где очередь из местных. Плов часто готов к полудню." },
-      74: { name: "Чайханы и лагман Оша", desc: "Чайханы и маленькие кафе с лагманом, мантами и шашлыком. Повседневная южная кыргызская/узбекская еда.", tip: "Ищите людные местные точки, а не чисто туристические." },
-      75: { name: "Еда в гостевых домах Арсланбоба", desc: "Домашняя еда: хлеб, варенье, яйца, простой лагман или жареное, сезонно орехи и мёд.", tip: "Часть опыта проживания. Сообщите хозяевам о диете заранее." },
-
-      52: { name: "Район базовых лагерей пика Ленина", desc: "Алай. Базовые лагеря под пик Ленина (7134 м) на огромном высоком плато с грандиозными видами.", tip: "Правильная акклиматизация. Масштаб огромный — телефон хорошо берёт ширину; для вершины полезен зум." },
-      53: { name: "Пик Ленина (7134 м)", desc: "Один из самых доступных семитысячников мира. Классическая снежная вершина Памира / Заалая.", tip: "Полноценная экспедиция. Нужны гиды, опыт и снаряжение. Это не трек." },
-      54: { name: "Сары-Могол и Алайская долина", desc: "Широкая высокая долина с юртами, пастбищами и видами на пик Ленина и Заалайский хребет. Сильный «памирский» характер.", tip: "Открытое пространство и драматичный свет. Отличные панорамы на телефон. В сёлах базовый сервис." },
-      76: { name: "Тулпар-Кёль / озёра у Ленина", desc: "Небольшие озёра и смотровые в районе пика Ленина для акклиматизации и фото.", tip: "Отражения большой вершины в безветрие. Холодно и открыто." },
-
-      55: { name: "Сары-Челек", desc: "Биосферный резерват ЮНЕСКО. Бирюзовое горное озеро, густые леса, тише и зеленее Иссык-Куля. Поездка на несколько дней от основной трассы.", tip: "Лодка или берег. Цвета исключительные. Планируйте логистику — это не быстрая остановка." },
-      56: { name: "Токтогульское водохранилище", desc: "Большое водохранилище на трассе на юг. Скалы, вода, дальние виды. Удобный живописный перерыв на пути Бишкек–Ош.", tip: "Смотровые у дороги. Хорошо для широких пейзажей на телефон." },
-      57: { name: "Башня Бурана", desc: "Минарет XI века у Токмака, остатки города Баласагун и поле балбалов. Лёгкий день из Бишкека.", tip: "Подняться на башню — виды на степь. Совмещайте с коротким музеем. Очень доступно." },
-      58: { name: "Боомское ущелье", desc: "Драматичный каньон на трассе из Бишкека к Иссык-Кулю. Крутые стены и река внизу.", tip: "Только короткие безопасные остановки — оживлённая дорога. Быстрые кадры каньона." },
-      77: { name: "Кегеты / Иссык-Ата и другие ущелья", desc: "Несколько долин к югу и юго-востоку от Бишкека (Кегеты, Иссык-Ата и др.) с ущельями, водопадами и дневными маршрутами.", tip: "Альтернатива, когда в Ала-Арче людно. После дождя проверяйте дорогу." },
-
-      78: { name: "Тихие пляжи южного берега Иссык-Куля", desc: "Менее застроенные участки южного берега. Галечные пляжи, открытая вода, меньше отелей, чем на севере.", tip: "Закаты и «пустой» пляж. Ветер бывает сильным — берегите телефон." },
-      79: { name: "Кызыл-Туу / показы беркутчи", desc: "Район, где для гостей устраивают традиционные показы охоты с беркутом (сезонно / по договорённости).", tip: "Сильный сюжет. Всегда спрашивайте разрешение и договаривайтесь с охотниками." },
-      80: { name: "Суусамырская долина", desc: "Высокая долина по пути на юг / к Токтогулу. Широкие пастбища, летом юрты, большое небо.", tip: "Пейзажи с дороги. Хорошо для ландшафтной съёмки со смотровых." }
-    }
+    accTitle: "Аккаунт",
+    accIntro: "Избранное и интересы. Данные только на этом устройстве (без сервера).",
+    accName: "Ваше имя",
+    accInt: "Что вам интересно?",
+    accSave: "Сохранить профиль",
+    accHello: "Привет, {name}!",
+    accMeta: "Избранное: {n} · интересы сохранены",
+    accFav: "★ Моё избранное",
+    accRec: "✨ Рекомендации для вас",
+    accReset: "Сбросить профиль",
+    accBar: "Вы вошли как",
+    empty: "В этой вкладке пока пусто.",
+    recEmpty: "Добавьте интересы или избранное для рекомендаций.",
+    spots: {}
   }
 };
 
+// ---- EN texts ----
+Object.assign(i18n.en.spots, {
+  1: { name: "Ala-Too Square", desc: "Main square of Bishkek: Manas, flagpole, museum. Open space with mountain backdrop on clear days.", tip: "Golden hour or flag ceremony. Excellent for phones." },
+  2: { name: "Oak Park", desc: "Central park with sculpture garden and soft light under trees.", tip: "Morning or late afternoon for portraits." },
+  3: { name: "Victory Square", desc: "Yurt monument and eternal flame. Strong geometry.", tip: "Evening lights work well." },
+  4: { name: "Panfilov Park & Ferris Wheel", desc: "Park with elevated city and mountain views from the wheel.", tip: "Sunset ride for unique angles." },
+  5: { name: "Osh Bazaar (Bishkek)", desc: "Spices, produce, chaos and colour. Best street photography in the capital.", tip: "Go early. Use HDR carefully." },
+  6: { name: "South hills viewpoint", desc: "Full Bishkek + Ala-Too panorama from the southern hills.", tip: "Sunrise/sunset. 5★ mobile." },
+  7: { name: "Chunkurchak", desc: "Mountain zone ~40–50 min from city. Ridges and viewpoints.", tip: "Clear days give sharp layers." },
+  8: { name: "Ala-Archa Alplager", desc: "Park base ~2100 m. River, spruce, start of all trails.", tip: "Easy access, dramatic scale." },
+  9: { name: "Ak-Sai Waterfall", desc: "Popular day hike. Forest, meadows, cascade ~2860 m.", tip: "Daylight is phone-friendly." },
+  10: { name: "Broken Heart Rock (Ala-Archa)", desc: "Iconic split rock on the Ak-Sai trail.", tip: "Side light, mid-morning or late day." },
+  11: { name: "Ala-Archa River Trail", desc: "Easy riverside walk with wide valley views.", tip: "Top mobile-friendly nature near the city." },
+  12: { name: "Racek Hut", desc: "Climbers’ hut ~3370 m at Ak-Sai glacier edge.", tip: "Base for most peaks. Overnight for alpine starts." },
+  13: { name: "Korona Hut", desc: "Higher hut ~3800 m on the moraine. Base for Korona towers.", tip: "Glacier approach. Gear often needed." },
+  14: { name: "Peak Uchitel", desc: "~4530 m. Classic 1B training peak with big cirque views.", tip: "From Racek. Good acclimatisation." },
+  15: { name: "Peak Boks", desc: "~4240 m. Glacier + scree. ~1B–2A.", tip: "Day climb from Racek." },
+  16: { name: "Peak Korona", desc: "Towers up to ~4860 m. Signature Ala-Archa peak. Routes 2A–6A.", tip: "Technical for higher towers." },
+  17: { name: "Peak Free Korea", desc: "~4750 m. Famous north face. Serious alpine routes.", tip: "Experienced climbers only." },
+  18: { name: "Peak Semenov-Tian-Shansky", desc: "Highest in the range ~4895 m. Long serious routes.", tip: "Expedition style." },
+  19: { name: "Adygene valley", desc: "Quieter side valley. Lake, trails, Peak Adygene ~4350 m.", tip: "Less crowded hiking." },
+  20: { name: "Ak-Sai glacier viewpoint", desc: "Ice and peak amphitheatre near Racek.", tip: "Strong photo zone. Watch crevasses." },
+  21: { name: "Cafe Faiza", desc: "Legendary lagman, plov, manty, samsa. Huge portions, local prices.", tip: "Lunch rush — worth the wait. Cash often." },
+  22: { name: "Navat", desc: "Traditional chain: beshbarmak, plov, ethno décor.", tip: "Good for groups. Several branches." },
+  23: { name: "Supara Ethno Complex", desc: "Yurts, national cuisine, cultural show outside the centre.", tip: "Book evenings. Great photos + food." },
+  24: { name: "SIERRA Coffee", desc: "Coffee, breakfast, brunch. Several locations.", tip: "Reliable stop between sightseeing." },
+  25: { name: "State Historical Museum", desc: "Main museum on Ala-Too Square.", tip: "Pair with the square." },
+  26: { name: "Bishkek Central Mosque", desc: "Large modern mosque. Strong architecture.", tip: "Modest dress. Exterior is very photogenic." },
+  27: { name: "Frunze Museum", desc: "Small Soviet-era house museum.", tip: "Quick visit. Dim inside." },
+  28: { name: "Cholpon-Ata & Rukh Ordo", desc: "North shore beach and open-air cultural centre.", tip: "Sunrise over the lake is magic." },
+  29: { name: "Cholpon-Ata petroglyphs", desc: "Ancient rock carvings with lake backdrop.", tip: "Morning light on the stones." },
+  30: { name: "Grigorievka Gorge", desc: "North-shore valley: river, spruce, meadows.", tip: "Easy access, strong colours." },
+  31: { name: "Semenovka Gorge", desc: "Waterfalls and forest next to Grigorievka.", tip: "Combine both gorges in one day." },
+  32: { name: "Karakol", desc: "Eastern Issyk-Kul hub. Cathedral, Dungan mosque, bazaar, trek base.", tip: "Walk the historic centre." },
+  33: { name: "Holy Trinity Cathedral", desc: "Colourful wooden Orthodox church in Karakol.", tip: "Soft exterior light." },
+  34: { name: "Dungan Mosque", desc: "Wooden Chinese-style mosque, traditionally without nails.", tip: "Great detail shots. Modest dress." },
+  35: { name: "Jeti-Oguz (Seven Bulls)", desc: "Famous red sandstone cliffs near Karakol.", tip: "Late afternoon red light." },
+  36: { name: "Broken Heart (Jeti-Oguz)", desc: "Heart-shaped red rock by the Seven Bulls.", tip: "Classic postcard angle." },
+  37: { name: "Skazka Canyon", desc: "Colourful eroded canyon on the south shore.", tip: "Golden hour. 5★ mobile." },
+  38: { name: "Barskoon waterfalls", desc: "Waterfalls and monuments in Barskoon valley.", tip: "Easy roadside stop." },
+  39: { name: "Altyn-Arashan", desc: "Hot springs above Karakol. Pools, peaks, overnight stays.", tip: "4WD or hike. Pack layers." },
+  40: { name: "Karakol valley / Kök-Jayik", desc: "Alpine meadows and ski area above Karakol.", tip: "Wide views in clear weather." },
+  41: { name: "Song-Kul lake", desc: "Alpine lake ~3016 m. Yurts, horses, endless meadows.", tip: "Sunrise reflections. Nights are cold." },
+  42: { name: "Song-Kul yurt camps", desc: "Stay with shepherds. Milky Way and horses at dusk.", tip: "Night sky is spectacular." },
+  43: { name: "Kochkor", desc: "Gateway to Song-Kul. Felt workshops and homestays.", tip: "Arrange transport here." },
+  44: { name: "Tash-Rabat", desc: "15th-c. stone caravanserai in a remote valley.", tip: "Soft morning or evening light." },
+  45: { name: "Naryn", desc: "Mountain town on the river. Base for central routes.", tip: "Practical overnight stop." },
+  46: { name: "Kel-Suu lake", desc: "High lake near the Chinese border. Seasonal access.", tip: "Check permits and road conditions." },
+  47: { name: "Sulaiman-Too (Osh)", desc: "UNESCO sacred mountain in central Osh. City + valley views.", tip: "Climb for the panorama. Modest dress." },
+  48: { name: "Osh Jayma Bazaar", desc: "One of Central Asia’s largest markets.", tip: "Go early. Ask before portraits." },
+  49: { name: "Uzgen Minaret", desc: "11–12th c. Karakhanid brick tower and mausoleums.", tip: "Morning light on brick." },
+  50: { name: "Arslanbob", desc: "Huge walnut forest, waterfalls, village life.", tip: "Soft forest light." },
+  51: { name: "Arslanbob Big Waterfall", desc: "Main cascade in the forest area.", tip: "Watch slippery rocks." },
+  52: { name: "Peak Lenin base camp", desc: "Alay plateau base for 7134 m Peak Lenin.", tip: "Acclimatise. Huge landscape scale." },
+  53: { name: "Peak Lenin (7134 m)", desc: "Accessible 7000er of the Pamir / Trans-Alay.", tip: "Full expedition. Guides required." },
+  54: { name: "Sary-Mogol / Alay valley", desc: "High valley with yurts and Lenin views.", tip: "Open space, dramatic light." },
+  55: { name: "Sary-Chelek", desc: "UNESCO biosphere. Turquoise lake and forests.", tip: "Plan logistics — not a quick stop." },
+  56: { name: "Toktogul reservoir", desc: "Large lake on the south road. Cliffs and water views.", tip: "Roadside viewpoints." },
+  57: { name: "Burana Tower", desc: "11th-c. minaret near Tokmok + balbals. Easy from Bishkek.", tip: "Climb for steppe views." },
+  58: { name: "Boom Gorge", desc: "Canyon on the road to Issyk-Kul.", tip: "Short safe stops only." },
+  59: { name: "Karakol ashlyanfu", desc: "Cold Dungan noodle dish — local must-eat, especially morning.", tip: "Try for breakfast." },
+  60: { name: "Osh plov (bazaar)", desc: "Southern plov and market food around Jayma.", tip: "Eat where locals queue at midday." },
+  61: { name: "Philharmonic area", desc: "Monumental architecture and fountains in central Bishkek.", tip: "Evening lights." },
+  62: { name: "Atatürk Park", desc: "Large park with lake and mountain views on clear days.", tip: "Relaxed golden-hour walks." },
+  63: { name: "Frunze Restaurant", desc: "Modern Kyrgyz fine dining in Bishkek.", tip: "Reserve for dinner." },
+  64: { name: "Arzu cafe", desc: "Modern cafe with Kyrgyz and international dishes.", tip: "Good daytime option." },
+  65: { name: "Chicken Star", desc: "Korean-style casual restaurant on Erkindik.", tip: "Break from lagman." },
+  66: { name: "Kulikovsky", desc: "Cakes, desserts and coffee — local chain.", tip: "Sweet break, several branches." },
+  67: { name: "InLavash / shawarma spots", desc: "Fast lavash and shawarma. Budget, often late.", tip: "After evening walks." },
+  68: { name: "Bosteri shore", desc: "Resort strip east of Cholpon-Ata.", tip: "Sunset lake shots." },
+  69: { name: "Przhevalsky Museum", desc: "Explorer museum and park in Karakol.", tip: "Quiet historical stop." },
+  70: { name: "Karakol lagman cafes", desc: "Hand-pulled lagman and Uyghur/Dungan dishes.", tip: "Ask locals for their favourite small place." },
+  71: { name: "Issyk-Kul lakeside cafes", desc: "Simple fish, lagman, shashlik by the water.", tip: "Sunset dinners; quality varies." },
+  72: { name: "Kochkor / Song-Kul meals", desc: "Homestay and yurt food: dairy, bread, simple lagman.", tip: "Support local families." },
+  73: { name: "Osh centre", desc: "Southern city vibe: markets, mosques, Fergana influence.", tip: "Sulaiman-Too + bazaar fill a day." },
+  74: { name: "Osh chaikhanas", desc: "Tea houses with lagman, manti, kebabs.", tip: "Choose busy local spots." },
+  75: { name: "Arslanbob homestay food", desc: "Village home cooking, walnuts and honey in season.", tip: "Tell hosts about diet early." },
+  76: { name: "Tulpar-Kol lakes", desc: "Lakes near Peak Lenin for acclimatisation and photos.", tip: "Reflections when calm." },
+  77: { name: "Kegety / Issyk-Ata valleys", desc: "Day gorges near Bishkek when Ala-Archa is crowded.", tip: "Check roads after rain." },
+  78: { name: "South shore quiet beaches", desc: "Less built-up Issyk-Kul south shore.", tip: "Empty-beach sunsets." },
+  79: { name: "Eagle hunting demos", desc: "Seasonal eagle-hunter shows (by arrangement).", tip: "Always ask permission first." },
+  80: { name: "Suusamyr valley", desc: "High pastures on the road south. Big sky and yurts.", tip: "Road-trip landscapes." },
+  81: { name: "Pizza spots (Bishkek centre)", desc: "International and local pizzerias in the centre — casual dinner option.", tip: "Useful when the group wants familiar food." },
+  82: { name: "Rolls & sushi (Bishkek)", desc: "Sushi/rolls cafes popular with locals and visitors.", tip: "Evening option; quality varies by place." },
+  83: { name: "Navat / traditional Osh branch", desc: "Traditional Kyrgyz/Uzbek dishes in the south.", tip: "Beshbarmak and plov in ethno setting." },
+  84: { name: "Karakol pizza & fast food", desc: "Simple pizza and fast options for trek rest days.", tip: "After long hikes when you want easy food." },
+  85: { name: "Market samsa & snacks", desc: "Fresh samsa, bread and snacks at Osh and Karakol markets.", tip: "Best mid-morning when ovens are hot." }
+});
+
+Object.assign(i18n.ru.spots, {
+  1: { name: "Площадь Ала-Тоо", desc: "Главная площадь Бишкека: Манас, флагшток, музей. В ясную погоду — горы на фоне.", tip: "Золотой час или церемония флага. Отлично для телефона." },
+  2: { name: "Дубовый парк", desc: "Центральный парк, скульптуры, мягкий свет под деревьями.", tip: "Утро или поздний день для портретов." },
+  3: { name: "Площадь Победы", desc: "Монумент-юрта и Вечный огонь. Сильная геометрия.", tip: "Вечерняя подсветка." },
+  4: { name: "Парк Панфилова и колесо", desc: "Парк с колесом — виды на город и горы.", tip: "Закат с колеса." },
+  5: { name: "Ошский базар (Бишкек)", desc: "Специи, продукты, хаос и цвет. Лучшая уличная съёмка столицы.", tip: "Идите рано. Аккуратно с HDR." },
+  6: { name: "Южные холмы", desc: "Панорама Бишкека и Ала-Тоо с южных холмов.", tip: "Рассвет/закат. 5★ для телефона." },
+  7: { name: "Чункурчак", desc: "Горная зона ~40–50 мин от города. Хребты и смотровые.", tip: "В ясную погоду резкие слои." },
+  8: { name: "Ала-Арча Альплагерь", desc: "База парка ~2100 м. Река, ели, начало троп.", tip: "Лёгкий доступ, сильный масштаб." },
+  9: { name: "Водопад Ак-Сай", desc: "Популярный дневной поход. Лес, луга, каскад ~2860 м.", tip: "Дневной свет удобен для телефона." },
+  10: { name: "Скала «Разбитое сердце»", desc: "Знаменитая расколотая скала на тропе Ак-Сай.", tip: "Боковой свет утром или ближе к вечеру." },
+  11: { name: "Тропа вдоль реки", desc: "Лёгкая прогулка с широкими видами долины.", tip: "Топ мобильной природы у города." },
+  12: { name: "Хижина Рацека", desc: "Альпинистская хижина ~3370 м у ледника Ак-Сай.", tip: "База под вершины. Ночёвка перед выходами." },
+  13: { name: "Хижина Короны", desc: "Выше ~3800 м на морене. База под башни Короны.", tip: "Ледник. Часто нужно снаряжение." },
+  14: { name: "Пик Учитель", desc: "~4530 м. Классика 1Б с видами на цирк.", tip: "От Рацека. Хорошая акклиматизация." },
+  15: { name: "Пик Бокс", desc: "~4240 м. Ледник + осыпь. ~1Б–2А.", tip: "День от Рацека." },
+  16: { name: "Пик Корона", desc: "Башни до ~4860 м. Символ Ала-Арчи. 2А–6А.", tip: "Технично на верхних башнях." },
+  17: { name: "Пик Свободная Корея", desc: "~4750 м. Северная стена. Серьёзные маршруты.", tip: "Только для опытных." },
+  18: { name: "Пик Семёнова-Тян-Шанского", desc: "Высшая ~4895 м. Длинные маршруты.", tip: "Экспедиционный стиль." },
+  19: { name: "Ущелье Адыгене", desc: "Более тихое ущелье. Озеро, тропы, пик ~4350 м.", tip: "Меньше людей." },
+  20: { name: "Смотровая на ледник Ак-Сай", desc: "Лёд и амфитеатр вершин у Рацека.", tip: "Сильная фотозона. Осторожно с трещинами." },
+  21: { name: "Кафе «Фаиза»", desc: "Легендарный лагман, плов, манты, самса. Большие порции.", tip: "Обед — очередь. Часто наличные." },
+  22: { name: "Нават", desc: "Традиционная сеть: бешбармак, плов, этно-декор.", tip: "Удобно для компаний." },
+  23: { name: "Этнокомплекс «Супара»", desc: "Юрты, кухня, программа за городом.", tip: "Бронируйте вечер. Еда + фото." },
+  24: { name: "SIERRA Coffee", desc: "Кофе, завтраки, бранчи. Несколько точек.", tip: "Остановка между осмотром." },
+  25: { name: "Исторический музей", desc: "Главный музей на Ала-Тоо.", tip: "Совмещайте с площадью." },
+  26: { name: "Центральная мечеть", desc: "Большая современная мечеть. Сильная архитектура.", tip: "Скромная одежда. Фасад фотогеничен." },
+  27: { name: "Музей Фрунзе", desc: "Небольшой дом-музей советской эпохи.", tip: "Быстрый визит. Внутри темновато." },
+  28: { name: "Чолпон-Ата и Рух Ордо", desc: "Северный берег: пляж и культурный центр.", tip: "Рассвет над озером." },
+  29: { name: "Петроглифы Чолпон-Аты", desc: "Древние рисунки на фоне озера.", tip: "Утренний свет." },
+  30: { name: "Ущелье Григорьевка", desc: "Река, ели, луга северного берега.", tip: "Лёгкий доступ, сильные цвета." },
+  31: { name: "Ущелье Семёновка", desc: "Водопады и лес рядом с Григорьевкой.", tip: "Можно совместить за день." },
+  32: { name: "Каракол", desc: "Восточный хаб Иссык-Куля. Собор, мечеть, базар, база треков.", tip: "Прогулка по старому центру." },
+  33: { name: "Свято-Троицкий собор", desc: "Яркий деревянный храм в Караколе.", tip: "Мягкий свет снаружи." },
+  34: { name: "Дунганская мечеть", desc: "Деревянная мечеть в китайском стиле, без гвоздей.", tip: "Детали на телефон. Скромная одежда." },
+  35: { name: "Джети-Огуз", desc: "Красные скалы у Каракола.", tip: "Поздний свет — глубокий красный." },
+  36: { name: "«Разбитое сердце» (Джети-Огуз)", desc: "Скала-сердце у Семи быков.", tip: "Открыточный ракурс." },
+  37: { name: "Каньон Сказка", desc: "Цветной каньон южного берега.", tip: "Золотой час. 5★ для телефона." },
+  38: { name: "Водопады Барскоон", desc: "Водопады и памятники в долине Барскоон.", tip: "Лёгкая остановка у дороги." },
+  39: { name: "Алтын-Арашан", desc: "Горячие источники выше Каракола.", tip: "4WD или пешком. Слои одежды." },
+  40: { name: "Долина Каракол / Кёк-Джайык", desc: "Альпийские луга и лыжная зона.", tip: "Широкие виды в ясную погоду." },
+  41: { name: "Озеро Сон-Куль", desc: "Озеро ~3016 м. Юрты, лошади, луга.", tip: "Рассветные отражения. Ночи холодные." },
+  42: { name: "Юрты Сон-Куля", desc: "Ночёвка у пастухов. Млечный путь, лошади.", tip: "Ночное небо потрясающее." },
+  43: { name: "Кочкор", desc: "Ворота к Сон-Кулю. Войлок, гостевые дома.", tip: "Здесь договаривайтесь о транспорте." },
+  44: { name: "Таш-Рабат", desc: "Каменный караван-сарай XV в. в глухой долине.", tip: "Мягкий утренний или вечерний свет." },
+  45: { name: "Нарын", desc: "Горный город на реке. База центральных маршрутов.", tip: "Практичная ночёвка." },
+  46: { name: "Озеро Кель-Суу", desc: "Высокогорное озеро у границы. Сезонный доступ.", tip: "Проверяйте пропуска и дорогу." },
+  47: { name: "Сулайман-Тоо (Ош)", desc: "Священная гора ЮНЕСКО. Виды на город и Фергану.", tip: "Подъём ради панорамы. Скромная одежда." },
+  48: { name: "Базар Джайма (Ош)", desc: "Один из крупнейших рынков Центральной Азии.", tip: "Рано утром. Спрашивайте перед портретами." },
+  49: { name: "Узгенский минарет", desc: "Кирпичная башня и мавзолеи XI–XII вв.", tip: "Утренний свет по кирпичу." },
+  50: { name: "Арсланбоб", desc: "Ореховый лес, водопады, село.", tip: "Мягкий лесной свет." },
+  51: { name: "Большой водопад Арсланбоба", desc: "Главный каскад в лесу.", tip: "Осторожно — скользко." },
+  52: { name: "Базовый лагерь пика Ленина", desc: "Алайское плато, база под 7134 м.", tip: "Акклиматизация. Огромный масштаб." },
+  53: { name: "Пик Ленина (7134 м)", desc: "Доступный семитысячник Памира.", tip: "Экспедиция. Нужны гиды." },
+  54: { name: "Сары-Могол / Алай", desc: "Высокая долина с юртами и видами на Ленина.", tip: "Открытое пространство, драматичный свет." },
+  55: { name: "Сары-Челек", desc: "Биосферный резерват. Бирюзовое озеро и леса.", tip: "Планируйте логистику." },
+  56: { name: "Токтогульское водохранилище", desc: "Большое озеро на трассе на юг.", tip: "Смотровые у дороги." },
+  57: { name: "Башня Бурана", desc: "Минарет XI в. у Токмака + балбалы.", tip: "Подъём — виды на степь." },
+  58: { name: "Боомское ущелье", desc: "Каньон на дороге к Иссык-Кулю.", tip: "Только короткие безопасные остановки." },
+  59: { name: "Ашлянфу в Караколе", desc: "Холодное дунганское блюдо — must-eat по утрам.", tip: "Попробуйте на завтрак." },
+  60: { name: "Плов на базаре Оша", desc: "Южный плов и еда вокруг Джаймы.", tip: "Где очередь местных в обед." },
+  61: { name: "Район Филармонии", desc: "Монументальная архитектура и фонтаны.", tip: "Вечерний свет." },
+  62: { name: "Парк Ататюрка", desc: "Большой парк с озером и видами на горы.", tip: "Спокойные прогулки на закате." },
+  63: { name: "Ресторан Frunze", desc: "Современная кыргызская кухня в Бишкеке.", tip: "Бронируйте ужин." },
+  64: { name: "Кафе Arzu", desc: "Современное кафе: кыргызское и международное.", tip: "Удобно днём." },
+  65: { name: "Chicken Star", desc: "Кафе в корейском стиле на Эркиндике.", tip: "Перерыв от лагмана." },
+  66: { name: "Kulikovsky", desc: "Торты, десерты, кофе — местная сеть.", tip: "Сладкий перерыв." },
+  67: { name: "InLavash / шаурма", desc: "Быстрый лаваш и шаурма. Бюджетно, часто допоздна.", tip: "После вечерних прогулок." },
+  68: { name: "Бостери", desc: "Курортная полоса восточнее Чолпон-Аты.", tip: "Закаты над озером." },
+  69: { name: "Музей Пржевальского", desc: "Музей исследователя и парк в Караколе.", tip: "Тихая историческая остановка." },
+  70: { name: "Лагман-кафе Каракола", desc: "Лагман ручной тяги, уйгурская/дунганская кухня.", tip: "Спрашивайте у местных маленькое кафе." },
+  71: { name: "Кафе у Иссык-Куля", desc: "Рыба, лагман, шашлык у воды.", tip: "Ужин на закате; качество разное." },
+  72: { name: "Еда в Кочкоре и на Сон-Куле", desc: "Гостевые дома и юрты: молочка, хлеб, простой лагман.", tip: "Поддерживайте местные семьи." },
+  73: { name: "Центр Оша", desc: "Южный город: рынки, мечети, ферганский колорит.", tip: "Сулайман-Тоо + базар — на день." },
+  74: { name: "Чайханы Оша", desc: "Лагман, манты, шашлык в чайханах.", tip: "Людные местные точки." },
+  75: { name: "Еда в Арсланбобе", desc: "Домашняя еда, сезонно орехи и мёд.", tip: "Сообщите о диете заранее." },
+  76: { name: "Озёра Тулпар-Кёль", desc: "Озёра у пика Ленина для акклиматизации и фото.", tip: "Отражения в безветрие." },
+  77: { name: "Кегеты / Иссык-Ата", desc: "Дневные ущелья у Бишкека, если людно в Ала-Арче.", tip: "После дождя проверяйте дорогу." },
+  78: { name: "Тихие пляжи юга Иссык-Куля", desc: "Менее застроенный южный берег.", tip: "Закаты на пустом пляже." },
+  79: { name: "Показы беркутчи", desc: "Сезонные показы охоты с орлом (по договорённости).", tip: "Всегда спрашивайте разрешение." },
+  80: { name: "Суусамыр", desc: "Высокие пастбища на пути на юг. Большое небо.", tip: "Пейзажи с дороги." },
+  81: { name: "Пицца (центр Бишкека)", desc: "Пиццерии в центре — привычный ужин для группы.", tip: "Когда хочется знакомой еды." },
+  82: { name: "Роллы и суши (Бишкек)", desc: "Кафе с роллами/суши, популярны у местных и гостей.", tip: "Вечерний вариант; качество разное." },
+  83: { name: "Нават / традиционное в Оше", desc: "Традиционные блюда на юге.", tip: "Бешбармак и плов в этно-обстановке." },
+  84: { name: "Пицца и фастфуд Каракола", desc: "Простая пицца и быстрая еда в дни отдыха от треков.", tip: "После длинных походов." },
+  85: { name: "Самса и закуски с базара", desc: "Свежая самса, хлеб и закуски на базарах Оша и Каракола.", tip: "Лучше к середине утра, пока печи горячие." }
+});
+
 const spotsMeta = [
-  // Bishkek city
   { id: 1, lat: 42.87639, lng: 74.60389, type: "city", rating: 5 },
   { id: 2, lat: 42.8785, lng: 74.6105, type: "city", rating: 5 },
   { id: 3, lat: 42.8800, lng: 74.6150, type: "city", rating: 4 },
@@ -225,24 +253,6 @@ const spotsMeta = [
   { id: 5, lat: 42.8740, lng: 74.5820, type: "city", rating: 3 },
   { id: 6, lat: 42.8200, lng: 74.5900, type: "photo", rating: 5 },
   { id: 7, lat: 42.6500, lng: 74.6500, type: "photo", rating: 5 },
-  { id: 25, lat: 42.8768, lng: 74.6045, type: "city", rating: 4 },
-  { id: 26, lat: 42.8805, lng: 74.6155, type: "city", rating: 5 },
-  { id: 27, lat: 42.8775, lng: 74.6080, type: "city", rating: 3 },
-  { id: 61, lat: 42.8740, lng: 74.6065, type: "city", rating: 4 },
-  { id: 62, lat: 42.8500, lng: 74.5700, type: "nature", rating: 4 },
-
-  // Bishkek food
-  { id: 21, lat: 42.8745, lng: 74.6120, type: "food", rating: 4 },
-  { id: 22, lat: 42.8758, lng: 74.5985, type: "food", rating: 4 },
-  { id: 23, lat: 42.7900, lng: 74.6200, type: "food", rating: 5 },
-  { id: 24, lat: 42.8720, lng: 74.5950, type: "food", rating: 5 },
-  { id: 63, lat: 42.8735, lng: 74.6010, type: "food", rating: 4 },
-  { id: 64, lat: 42.8760, lng: 74.6000, type: "food", rating: 4 },
-  { id: 65, lat: 42.8690, lng: 74.6050, type: "food", rating: 4 },
-  { id: 66, lat: 42.8710, lng: 74.6090, type: "food", rating: 5 },
-  { id: 67, lat: 42.8700, lng: 74.5920, type: "food", rating: 3 },
-
-  // Ala-Archa
   { id: 8, lat: 42.5624, lng: 74.4825, type: "nature", rating: 5 },
   { id: 9, lat: 42.5450, lng: 74.5000, type: "nature", rating: 5 },
   { id: 10, lat: 42.5400, lng: 74.5050, type: "photo", rating: 5 },
@@ -256,15 +266,17 @@ const spotsMeta = [
   { id: 18, lat: 42.5050, lng: 74.5250, type: "alpine", rating: 1, diff: "hard", elev: "~4895 m" },
   { id: 19, lat: 42.5480, lng: 74.4500, type: "nature", rating: 4 },
   { id: 20, lat: 42.5180, lng: 74.5220, type: "photo", rating: 4 },
-
-  // Issyk-Kul north
+  { id: 21, lat: 42.8745, lng: 74.6120, type: "food", rating: 4, foodTag: "traditional" },
+  { id: 22, lat: 42.8758, lng: 74.5985, type: "food", rating: 4, foodTag: "traditional" },
+  { id: 23, lat: 42.7900, lng: 74.6200, type: "food", rating: 5, foodTag: "traditional" },
+  { id: 24, lat: 42.8720, lng: 74.5950, type: "food", rating: 5, foodTag: "cafe" },
+  { id: 25, lat: 42.8768, lng: 74.6045, type: "city", rating: 4 },
+  { id: 26, lat: 42.8805, lng: 74.6155, type: "city", rating: 5 },
+  { id: 27, lat: 42.8775, lng: 74.6080, type: "city", rating: 3 },
   { id: 28, lat: 42.6490, lng: 77.0820, type: "nature", rating: 5 },
   { id: 29, lat: 42.6550, lng: 77.0600, type: "photo", rating: 5 },
   { id: 30, lat: 42.7200, lng: 77.4500, type: "nature", rating: 5 },
   { id: 31, lat: 42.7300, lng: 77.5200, type: "nature", rating: 5 },
-  { id: 68, lat: 42.6550, lng: 77.1800, type: "nature", rating: 4 },
-
-  // Karakol & east
   { id: 32, lat: 42.4900, lng: 78.3930, type: "city", rating: 4 },
   { id: 33, lat: 42.4915, lng: 78.3910, type: "city", rating: 5 },
   { id: 34, lat: 42.4880, lng: 78.3950, type: "city", rating: 5 },
@@ -274,64 +286,80 @@ const spotsMeta = [
   { id: 38, lat: 42.1200, lng: 77.6000, type: "nature", rating: 4 },
   { id: 39, lat: 42.3600, lng: 78.5200, type: "nature", rating: 4 },
   { id: 40, lat: 42.4000, lng: 78.4800, type: "nature", rating: 4 },
-  { id: 69, lat: 42.4950, lng: 78.4000, type: "city", rating: 3 },
-
-  // Issyk-Kul food
-  { id: 59, lat: 42.4905, lng: 78.3940, type: "food", rating: 4 },
-  { id: 70, lat: 42.4890, lng: 78.3920, type: "food", rating: 4 },
-  { id: 71, lat: 42.6400, lng: 77.1000, type: "food", rating: 3 },
-
-  // Central
   { id: 41, lat: 41.8300, lng: 75.1500, type: "nature", rating: 5 },
   { id: 42, lat: 41.8400, lng: 75.1400, type: "nature", rating: 5 },
   { id: 43, lat: 42.2150, lng: 75.7550, type: "city", rating: 3 },
   { id: 44, lat: 40.8200, lng: 75.2900, type: "photo", rating: 5 },
   { id: 45, lat: 41.4280, lng: 75.9910, type: "city", rating: 3 },
   { id: 46, lat: 40.6500, lng: 76.3500, type: "nature", rating: 4 },
-  { id: 72, lat: 42.2160, lng: 75.7560, type: "food", rating: 4 },
-
-  // South Osh
   { id: 47, lat: 40.5290, lng: 72.7820, type: "photo", rating: 5 },
   { id: 48, lat: 40.5300, lng: 72.8000, type: "city", rating: 3 },
   { id: 49, lat: 40.7680, lng: 73.3000, type: "city", rating: 4 },
   { id: 50, lat: 41.3350, lng: 72.9300, type: "nature", rating: 5 },
   { id: 51, lat: 41.3400, lng: 72.9400, type: "photo", rating: 5 },
-  { id: 73, lat: 40.5280, lng: 72.7950, type: "city", rating: 4 },
-
-  // South food
-  { id: 60, lat: 40.5310, lng: 72.8020, type: "food", rating: 4 },
-  { id: 74, lat: 40.5320, lng: 72.7980, type: "food", rating: 4 },
-  { id: 75, lat: 41.3360, lng: 72.9320, type: "food", rating: 4 },
-
-  // Alay
   { id: 52, lat: 39.3500, lng: 72.9000, type: "alpine", rating: 2, diff: "base", elev: "~3600 m" },
   { id: 53, lat: 39.3450, lng: 72.9200, type: "alpine", rating: 1, diff: "snow", elev: "7134 m" },
   { id: 54, lat: 39.6800, lng: 72.8800, type: "nature", rating: 5 },
-  { id: 76, lat: 39.3600, lng: 72.9100, type: "photo", rating: 4 },
-
-  // West & other
   { id: 55, lat: 41.8800, lng: 71.9500, type: "nature", rating: 5 },
   { id: 56, lat: 41.8800, lng: 72.9000, type: "nature", rating: 4 },
   { id: 57, lat: 42.7480, lng: 75.2500, type: "city", rating: 4 },
   { id: 58, lat: 42.5500, lng: 75.8500, type: "nature", rating: 4 },
+  { id: 59, lat: 42.4905, lng: 78.3940, type: "food", rating: 4, foodTag: "traditional" },
+  { id: 60, lat: 40.5310, lng: 72.8020, type: "food", rating: 4, foodTag: "market" },
+  { id: 61, lat: 42.8740, lng: 74.6065, type: "city", rating: 4 },
+  { id: 62, lat: 42.8500, lng: 74.5700, type: "nature", rating: 4 },
+  { id: 63, lat: 42.8735, lng: 74.6010, type: "food", rating: 4, foodTag: "traditional" },
+  { id: 64, lat: 42.8760, lng: 74.6000, type: "food", rating: 4, foodTag: "cafe" },
+  { id: 65, lat: 42.8690, lng: 74.6050, type: "food", rating: 4, foodTag: "cafe" },
+  { id: 66, lat: 42.8710, lng: 74.6090, type: "food", rating: 5, foodTag: "dessert" },
+  { id: 67, lat: 42.8700, lng: 74.5920, type: "food", rating: 3, foodTag: "shawarma" },
+  { id: 68, lat: 42.6550, lng: 77.1800, type: "nature", rating: 4 },
+  { id: 69, lat: 42.4950, lng: 78.4000, type: "city", rating: 3 },
+  { id: 70, lat: 42.4890, lng: 78.3920, type: "food", rating: 4, foodTag: "traditional" },
+  { id: 71, lat: 42.6400, lng: 77.1000, type: "food", rating: 3, foodTag: "traditional" },
+  { id: 72, lat: 42.2160, lng: 75.7560, type: "food", rating: 4, foodTag: "traditional" },
+  { id: 73, lat: 40.5280, lng: 72.7950, type: "city", rating: 4 },
+  { id: 74, lat: 40.5320, lng: 72.7980, type: "food", rating: 4, foodTag: "traditional" },
+  { id: 75, lat: 41.3360, lng: 72.9320, type: "food", rating: 4, foodTag: "traditional" },
+  { id: 76, lat: 39.3600, lng: 72.9100, type: "photo", rating: 4 },
   { id: 77, lat: 42.7000, lng: 74.9000, type: "nature", rating: 4 },
   { id: 78, lat: 42.1800, lng: 77.2000, type: "photo", rating: 5 },
   { id: 79, lat: 42.5500, lng: 76.9000, type: "photo", rating: 4 },
-  { id: 80, lat: 42.2000, lng: 73.9000, type: "nature", rating: 4 }
+  { id: 80, lat: 42.2000, lng: 73.9000, type: "nature", rating: 4 },
+  { id: 81, lat: 42.8730, lng: 74.6070, type: "food", rating: 4, foodTag: "pizza" },
+  { id: 82, lat: 42.8725, lng: 74.6020, type: "food", rating: 4, foodTag: "rolls" },
+  { id: 83, lat: 40.5330, lng: 72.8050, type: "food", rating: 4, foodTag: "traditional" },
+  { id: 84, lat: 42.4920, lng: 78.3960, type: "food", rating: 3, foodTag: "pizza" },
+  { id: 85, lat: 40.5305, lng: 72.8010, type: "food", rating: 4, foodTag: "market" }
 ];
+
+const INTEREST_OPTS = ["city", "photo", "nature", "alpine", "food", "traditional", "cafe"];
 
 let lang = "en";
 let currentFilter = "all";
-let map;
-let markers = {};
-let group;
+let foodSub = "all";
+let listMode = "filter"; // filter | fav | rec
+let map, markers = {}, group;
+let user = loadUser();
 
-function t() {
-  return i18n[lang];
+function t() { return i18n[lang]; }
+function stars(n) { return "★".repeat(n) + "☆".repeat(5 - n); }
+
+function loadUser() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const u = JSON.parse(raw);
+    if (!u || typeof u !== "object") return null;
+    u.favorites = Array.isArray(u.favorites) ? u.favorites : [];
+    u.interests = Array.isArray(u.interests) ? u.interests : [];
+    return u;
+  } catch (e) { return null; }
 }
 
-function stars(n) {
-  return "★".repeat(n) + "☆".repeat(5 - n);
+function saveUser() {
+  if (!user) localStorage.removeItem(STORAGE_KEY);
+  else localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
 }
 
 function markerColor(meta) {
@@ -347,16 +375,8 @@ function makeIcon(meta) {
   const color = markerColor(meta);
   return L.divIcon({
     className: "",
-    html: `<div style="
-      width:28px;height:28px;border-radius:50%;
-      background:${color};border:2px solid #fff;
-      box-shadow:0 2px 8px rgba(0,0,0,.4);
-      display:flex;align-items:center;justify-content:center;
-      font:700 12px/1 system-ui,sans-serif;color:#fff;
-    ">${meta.rating}</div>`,
-    iconSize: [28, 28],
-    iconAnchor: [14, 14],
-    popupAnchor: [0, -14]
+    html: `<div style="width:28px;height:28px;border-radius:50%;background:${color};border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font:700 12px/1 system-ui,sans-serif;color:#fff">${meta.rating}</div>`,
+    iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -14]
   });
 }
 
@@ -364,20 +384,33 @@ function getText(id) {
   return t().spots[id] || { name: "?", desc: "", tip: "" };
 }
 
+function isFav(id) {
+  return !!(user && user.favorites.includes(id));
+}
+
+function toggleFav(id) {
+  if (!user) {
+    openAccount();
+    return;
+  }
+  const i = user.favorites.indexOf(id);
+  if (i >= 0) user.favorites.splice(i, 1);
+  else user.favorites.push(id);
+  saveUser();
+  renderList();
+  updateAccountBar();
+}
+
 function popupHtml(meta) {
   const s = getText(meta.id);
   const badge = t().badge[meta.type] || meta.type;
   let extra = "";
   if (meta.elev) extra += `<div class="pop-extra">${meta.elev}${meta.diff ? " · " + meta.diff : ""}</div>`;
-  return `
-    <div class="pop">
-      <div class="pop-title">${s.name}</div>
-      <div class="pop-stars">${stars(meta.rating)} <span class="pop-mobile">${t().mobileLabel}</span></div>
-      <span class="badge ${meta.type}">${badge}</span>
-      ${extra}
-      <p class="pop-desc">${s.desc}</p>
-      <p class="pop-tip">💡 ${s.tip}</p>
-    </div>`;
+  if (meta.foodTag) {
+    const label = (t().foodSubs && t().foodSubs[meta.foodTag]) || meta.foodTag;
+    extra += `<div class="pop-extra">${label}</div>`;
+  }
+  return `<div class="pop"><div class="pop-title">${s.name}</div><div class="pop-stars">${stars(meta.rating)} <span class="pop-mobile">${t().mobileLabel}</span></div><span class="badge ${meta.type}">${badge}</span>${extra}<p class="pop-desc">${s.desc}</p><p class="pop-tip">💡 ${s.tip}</p></div>`;
 }
 
 function createMarker(meta) {
@@ -388,21 +421,83 @@ function createMarker(meta) {
   return m;
 }
 
+function matchesFilter(meta) {
+  if (listMode === "fav") return isFav(meta.id);
+  if (listMode === "rec") return getRecommendations().some(r => r.id === meta.id);
+  if (currentFilter === "all") return true;
+  if (currentFilter !== meta.type) return false;
+  if (currentFilter === "food" && foodSub !== "all") {
+    return meta.foodTag === foodSub;
+  }
+  return true;
+}
+
+function getRecommendations() {
+  if (!user) return [];
+  const interests = user.interests || [];
+  const favIds = user.favorites || [];
+  const favTypes = new Set();
+  favIds.forEach(id => {
+    const m = spotsMeta.find(s => s.id === id);
+    if (m) {
+      favTypes.add(m.type);
+      if (m.foodTag) favTypes.add(m.foodTag);
+    }
+  });
+  const scores = spotsMeta.map(meta => {
+    if (favIds.includes(meta.id)) return { meta, score: -1 };
+    let score = 0;
+    if (interests.includes(meta.type)) score += 3;
+    if (meta.foodTag && interests.includes(meta.foodTag)) score += 3;
+    if (favTypes.has(meta.type)) score += 2;
+    if (meta.foodTag && favTypes.has(meta.foodTag)) score += 2;
+    if (meta.rating >= 5) score += 1;
+    return { meta, score };
+  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+  return scores.slice(0, 12).map(x => x.meta);
+}
+
+function filteredMeta() {
+  return spotsMeta.filter(matchesFilter);
+}
+
 function renderFilters() {
   const f = t().filters;
   const el = document.getElementById("filters");
-  el.innerHTML = `
-    <button data-filter="all" class="${currentFilter === "all" ? "active" : ""}">${f.all}</button>
-    <button data-filter="city" class="${currentFilter === "city" ? "active" : ""}">${f.city}</button>
-    <button data-filter="photo" class="${currentFilter === "photo" ? "active" : ""}">${f.photo}</button>
-    <button data-filter="nature" class="${currentFilter === "nature" ? "active" : ""}">${f.nature}</button>
-    <button data-filter="alpine" class="${currentFilter === "alpine" ? "active" : ""}">${f.alpine}</button>
-    <button data-filter="food" class="${currentFilter === "food" ? "active" : ""}">${f.food}</button>
-  `;
+  const keys = ["all", "city", "photo", "nature", "alpine", "food"];
+  el.innerHTML = keys.map(k =>
+    `<button type="button" data-filter="${k}" class="${listMode === "filter" && currentFilter === k ? "active" : ""}">${f[k]}</button>`
+  ).join("");
   el.querySelectorAll("button").forEach(btn => {
     btn.onclick = () => {
+      listMode = "filter";
       currentFilter = btn.dataset.filter;
+      foodSub = "all";
       renderFilters();
+      renderSubfilters();
+      renderList();
+      updateMarkersVisibility();
+    };
+  });
+}
+
+function renderSubfilters() {
+  const el = document.getElementById("subfilters");
+  if (listMode !== "filter" || currentFilter !== "food") {
+    el.classList.add("hidden");
+    el.innerHTML = "";
+    return;
+  }
+  el.classList.remove("hidden");
+  const subs = t().foodSubs;
+  const keys = ["all", "traditional", "shawarma", "pizza", "rolls", "cafe", "dessert", "market"];
+  el.innerHTML = keys.map(k =>
+    `<button type="button" data-sub="${k}" class="${foodSub === k ? "active" : ""}">${subs[k]}</button>`
+  ).join("");
+  el.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      foodSub = btn.dataset.sub;
+      renderSubfilters();
       renderList();
       updateMarkersVisibility();
     };
@@ -411,31 +506,49 @@ function renderFilters() {
 
 function renderList() {
   const list = document.getElementById("spot-list");
-  const filtered = spotsMeta.filter(s => currentFilter === "all" || s.type === currentFilter);
-  list.innerHTML = filtered.map(meta => {
+  let items = filteredMeta();
+  if (listMode === "rec") items = getRecommendations();
+  if (!items.length) {
+    const msg = listMode === "rec" ? t().recEmpty : t().empty;
+    list.innerHTML = `<div class="empty-list">${msg}</div>`;
+    return;
+  }
+  list.innerHTML = items.map(meta => {
     const s = getText(meta.id);
     const badge = t().badge[meta.type] || meta.type;
     const elev = meta.elev ? `<span class="elev">${meta.elev}</span>` : "";
-    return `
-      <div class="spot-card" data-id="${meta.id}">
-        <div class="spot-head">
-          <strong>${s.name}</strong>
+    const ftag = meta.foodTag && t().foodSubs[meta.foodTag]
+      ? `<span class="food-tag">${t().foodSubs[meta.foodTag]}</span>` : "";
+    const favOn = isFav(meta.id) ? "on" : "";
+    return `<div class="spot-card type-${meta.type}" data-id="${meta.id}">
+      <div class="spot-head">
+        <strong>${s.name}</strong>
+        <span style="display:flex;align-items:center;gap:6px">
           <span class="badge ${meta.type}">${badge}</span>
-        </div>
-        <div class="spot-stars">${stars(meta.rating)} <span class="mobile-lab">${t().mobileLabel}</span> ${elev}</div>
-        <p>${s.desc}</p>
-        <p class="tip">💡 ${s.tip}</p>
-      </div>`;
+          <button type="button" class="fav-btn ${favOn}" data-fav="${meta.id}" title="Favourite">★</button>
+        </span>
+      </div>
+      <div class="spot-stars">${stars(meta.rating)} <span class="mobile-lab">${t().mobileLabel}</span> ${elev}${ftag}</div>
+      <p>${s.desc}</p>
+      <p class="tip">💡 ${s.tip}</p>
+    </div>`;
   }).join("");
 
   list.querySelectorAll(".spot-card").forEach(card => {
-    card.onclick = () => {
+    card.onclick = (e) => {
+      if (e.target.closest(".fav-btn")) return;
       const id = +card.dataset.id;
       const meta = spotsMeta.find(s => s.id === id);
       if (!meta) return;
       map.setView([meta.lat, meta.lng], meta.type === "alpine" ? 12 : 13, { animate: true });
       markers[id]?.openPopup();
       highlightCard(id);
+    };
+  });
+  list.querySelectorAll(".fav-btn").forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      toggleFav(+btn.dataset.fav);
     };
   });
 }
@@ -450,13 +563,128 @@ function highlightCard(id) {
 
 function updateMarkersVisibility() {
   group.clearLayers();
-  spotsMeta.forEach(meta => {
-    if (currentFilter === "all" || meta.type === currentFilter) {
-      group.addLayer(markers[meta.id]);
-    }
+  const visible = filteredMeta();
+  visible.forEach(meta => {
+    if (markers[meta.id]) group.addLayer(markers[meta.id]);
   });
   if (group.getLayers().length) {
-    map.fitBounds(group.getBounds().pad(0.15));
+    try { map.fitBounds(group.getBounds().pad(0.15)); } catch (e) {}
+  }
+}
+
+function updateAccountBar() {
+  const bar = document.getElementById("account-bar");
+  const btn = document.getElementById("account-btn");
+  if (!user) {
+    bar.classList.add("hidden");
+    btn.classList.remove("has-user");
+    return;
+  }
+  bar.classList.remove("hidden");
+  btn.classList.add("has-user");
+  bar.innerHTML = `<span>${t().accBar} <strong>${escapeHtml(user.name || "User")}</strong> · ★ ${user.favorites.length}</span>
+    <span><button type="button" id="bar-fav">${t().accFav}</button>
+    <button type="button" id="bar-rec">${t().accRec}</button></span>`;
+  document.getElementById("bar-fav").onclick = () => {
+    listMode = "fav";
+    renderFilters();
+    renderSubfilters();
+    renderList();
+    updateMarkersVisibility();
+  };
+  document.getElementById("bar-rec").onclick = () => {
+    listMode = "rec";
+    renderFilters();
+    renderSubfilters();
+    renderList();
+    updateMarkersVisibility();
+  };
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function openAccount() {
+  document.getElementById("account-overlay").classList.remove("hidden");
+  refreshAccountPanel();
+}
+
+function closeAccount() {
+  document.getElementById("account-overlay").classList.add("hidden");
+}
+
+function refreshAccountPanel() {
+  const d = t();
+  document.getElementById("acc-title").textContent = d.accTitle;
+  const guest = document.getElementById("acc-guest");
+  const usr = document.getElementById("acc-user");
+  if (!user) {
+    guest.classList.remove("hidden");
+    usr.classList.add("hidden");
+    document.getElementById("acc-intro").textContent = d.accIntro;
+    document.getElementById("acc-name-label").textContent = d.accName;
+    document.getElementById("acc-int-label").textContent = d.accInt;
+    document.getElementById("acc-save").textContent = d.accSave;
+    const chips = document.getElementById("interest-chips");
+    const labels = {
+      city: d.filters.city, photo: d.filters.photo, nature: d.filters.nature,
+      alpine: d.filters.alpine, food: d.filters.food,
+      traditional: d.foodSubs.traditional, cafe: d.foodSubs.cafe
+    };
+    chips.innerHTML = INTEREST_OPTS.map(k =>
+      `<button type="button" data-int="${k}">${labels[k] || k}</button>`
+    ).join("");
+    const selected = new Set();
+    chips.querySelectorAll("button").forEach(b => {
+      b.onclick = () => {
+        b.classList.toggle("on");
+        if (b.classList.contains("on")) selected.add(b.dataset.int);
+        else selected.delete(b.dataset.int);
+        chips._selected = selected;
+      };
+    });
+    chips._selected = selected;
+    document.getElementById("acc-save").onclick = () => {
+      const name = (document.getElementById("acc-name").value || "").trim() || "Traveler";
+      const interests = [...(document.getElementById("interest-chips")._selected || [])];
+      user = { name, favorites: [], interests };
+      saveUser();
+      refreshAccountPanel();
+      updateAccountBar();
+    };
+  } else {
+    guest.classList.add("hidden");
+    usr.classList.remove("hidden");
+    document.getElementById("acc-hello").textContent = d.accHello.replace("{name}", user.name || "User");
+    document.getElementById("acc-meta").textContent = d.accMeta.replace("{n}", String(user.favorites.length));
+    document.getElementById("acc-show-fav").textContent = d.accFav;
+    document.getElementById("acc-show-rec").textContent = d.accRec;
+    document.getElementById("acc-logout").textContent = d.accReset;
+    document.getElementById("acc-show-fav").onclick = () => {
+      closeAccount();
+      listMode = "fav";
+      renderFilters();
+      renderSubfilters();
+      renderList();
+      updateMarkersVisibility();
+    };
+    document.getElementById("acc-show-rec").onclick = () => {
+      closeAccount();
+      listMode = "rec";
+      renderFilters();
+      renderSubfilters();
+      renderList();
+      updateMarkersVisibility();
+    };
+    document.getElementById("acc-logout").onclick = () => {
+      user = null;
+      saveUser();
+      listMode = "filter";
+      refreshAccountPanel();
+      updateAccountBar();
+      renderList();
+    };
   }
 }
 
@@ -472,7 +700,9 @@ function applyLang() {
     markers[meta.id]?.setPopupContent(popupHtml(meta));
   });
   renderFilters();
+  renderSubfilters();
   renderList();
+  updateAccountBar();
 }
 
 function init() {
@@ -491,11 +721,13 @@ function init() {
   map.fitBounds(group.getBounds().pad(0.12));
 
   document.querySelectorAll(".lang-btn").forEach(btn => {
-    btn.onclick = () => {
-      lang = btn.dataset.lang;
-      applyLang();
-    };
+    btn.onclick = () => { lang = btn.dataset.lang; applyLang(); };
   });
+  document.getElementById("account-btn").onclick = openAccount;
+  document.getElementById("close-account").onclick = closeAccount;
+  document.getElementById("account-overlay").onclick = (e) => {
+    if (e.target.id === "account-overlay") closeAccount();
+  };
 
   applyLang();
 }
