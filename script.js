@@ -746,13 +746,31 @@ function toggleFav(id) {
   saveUser(); renderList(); updateAccountBar();
 }
 
+function badgeClass(type) {
+  const map = {
+    city: "bg-sky-500/20 text-sky-300",
+    nature: "bg-emerald-500/20 text-emerald-300",
+    photo: "bg-orange-500/20 text-orange-300",
+    alpine: "bg-violet-500/20 text-violet-300",
+    food: "bg-rose-500/20 text-rose-300"
+  };
+  return map[type] || "bg-slate-500/20 text-slate-300";
+}
+
 function popupHtml(meta) {
   const s = getText(meta.id);
   const badge = t().badge[meta.type] || meta.type;
-  let extra = `<div class="pop-extra">${cityName(meta.city)}</div>`;
-  if (meta.elev) extra += `<div class="pop-extra">${meta.elev}${meta.diff ? " · " + meta.diff : ""}</div>`;
-  if (meta.foodTag) extra += `<div class="pop-extra">${(t().foodSubs[meta.foodTag] || meta.foodTag)}</div>`;
-  return `<div class="pop"><div class="pop-title">${s.name}</div><div class="pop-stars">${stars(meta.rating)} <span class="pop-mobile">${t().mobileLabel}</span></div><span class="badge ${meta.type}">${badge}</span>${extra}<p class="pop-desc">${s.desc}</p><p class="pop-tip">💡 ${s.tip}</p></div>`;
+  let extra = `<div class="text-[11px] text-sky-300/90 mt-1">${cityName(meta.city)}</div>`;
+  if (meta.elev) extra += `<div class="text-[11px] text-violet-300 mt-0.5">${meta.elev}${meta.diff ? " · " + meta.diff : ""}</div>`;
+  if (meta.foodTag) extra += `<div class="text-[11px] text-rose-300 mt-0.5">${(t().foodSubs[meta.foodTag] || meta.foodTag)}</div>`;
+  return `<div>
+    <div class="font-bold text-[15px] mb-1">${s.name}</div>
+    <div class="text-amber-400 text-sm mb-1.5">${stars(meta.rating)} <span class="text-slate-400 text-xs">${t().mobileLabel}</span></div>
+    <span class="inline-block text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded ${badgeClass(meta.type)}">${badge}</span>
+    ${extra}
+    <p class="text-slate-300 text-[13px] mt-2 mb-1">${s.desc}</p>
+    <p class="text-slate-400 text-xs">💡 ${s.tip}</p>
+  </div>`;
 }
 
 function createMarker(meta) {
@@ -801,9 +819,13 @@ function renderFilters() {
   const f = t().filters;
   const el = document.getElementById("filters");
   const keys = ["all", "city", "photo", "nature", "alpine", "food"];
-  el.innerHTML = keys.map(k =>
-    `<button type="button" data-filter="${k}" class="${listMode === "filter" && currentFilter === k ? "active" : ""}">${f[k]}</button>`
-  ).join("");
+  const base = "px-2.5 py-1.5 rounded-full text-[11px] font-semibold border transition whitespace-nowrap";
+  const idle = "border-line bg-surface-card text-muted hover:border-sky-500 hover:text-slate-100";
+  const active = "border-sky-500 bg-sky-500 text-white";
+  el.innerHTML = keys.map(k => {
+    const on = listMode === "filter" && currentFilter === k;
+    return `<button type="button" data-filter="${k}" class="${base} ${on ? active : idle}">${f[k]}</button>`;
+  }).join("");
   el.querySelectorAll("button").forEach(btn => {
     btn.onclick = () => {
       listMode = "filter";
@@ -817,9 +839,13 @@ function renderFilters() {
 function renderCityFilters() {
   const el = document.getElementById("cityfilters");
   const keys = ["all", ...Object.keys(CITIES)];
-  el.innerHTML = `<span class="filter-label">${t().cityFilter}:</span>` + keys.map(k => {
+  const base = "px-2.5 py-1.5 rounded-full text-[11px] font-semibold border transition whitespace-nowrap";
+  const idle = "border-line bg-surface-card text-muted hover:border-sky-500 hover:text-slate-100";
+  const active = "border-sky-400 bg-sky-400 text-white";
+  el.innerHTML = `<span class="text-[11px] text-muted font-semibold mr-1">${t().cityFilter}:</span>` + keys.map(k => {
     const label = k === "all" ? t().cityAll : cityName(k);
-    return `<button type="button" data-city="${k}" class="${cityFilter === k ? "active" : ""}">${label}</button>`;
+    const on = cityFilter === k;
+    return `<button type="button" data-city="${k}" class="${base} ${on ? active : idle}">${label}</button>`;
   }).join("");
   el.querySelectorAll("button").forEach(btn => {
     btn.onclick = () => {
@@ -838,9 +864,13 @@ function renderSubfilters() {
   el.classList.remove("hidden");
   const subs = t().foodSubs;
   const keys = ["all", "traditional", "shawarma", "pizza", "rolls", "cafe", "dessert", "market"];
-  el.innerHTML = keys.map(k =>
-    `<button type="button" data-sub="${k}" class="${foodSub === k ? "active" : ""}">${subs[k]}</button>`
-  ).join("");
+  const base = "px-2.5 py-1.5 rounded-full text-[11px] font-semibold border transition whitespace-nowrap";
+  const idle = "border-line bg-surface-card text-muted hover:border-sky-500 hover:text-slate-100";
+  const active = "border-rose-500 bg-rose-500 text-white";
+  el.innerHTML = keys.map(k => {
+    const on = foodSub === k;
+    return `<button type="button" data-sub="${k}" class="${base} ${on ? active : idle}">${subs[k]}</button>`;
+  }).join("");
   el.querySelectorAll("button").forEach(btn => {
     btn.onclick = () => { foodSub = btn.dataset.sub; renderSubfilters(); renderList(); updateMarkersVisibility(); };
   });
@@ -850,27 +880,35 @@ function renderList() {
   const list = document.getElementById("spot-list");
   let items = listMode === "rec" ? getRecommendations() : filteredMeta();
   if (!items.length) {
-    list.innerHTML = `<div class="empty-list">${listMode === "rec" ? t().recEmpty : t().empty}</div>`;
+    list.innerHTML = `<div class="text-center text-muted text-sm py-8 px-3">${listMode === "rec" ? t().recEmpty : t().empty}</div>`;
     return;
   }
+  const left = {
+    city: "border-l-sky-500",
+    nature: "border-l-emerald-500",
+    photo: "border-l-orange-400",
+    alpine: "border-l-violet-400",
+    food: "border-l-rose-500"
+  };
   list.innerHTML = items.map(meta => {
     const s = getText(meta.id);
     const badge = t().badge[meta.type] || meta.type;
-    const elev = meta.elev ? `<span class="elev">${meta.elev}</span>` : "";
-    const ftag = meta.foodTag && t().foodSubs[meta.foodTag] ? `<span class="food-tag">${t().foodSubs[meta.foodTag]}</span>` : "";
-    const favOn = isFav(meta.id) ? "on" : "";
-    return `<div class="spot-card type-${meta.type}" data-id="${meta.id}">
-      <div class="spot-head">
-        <strong>${s.name}</strong>
-        <span style="display:flex;align-items:center;gap:6px">
-          <span class="badge ${meta.type}">${badge}</span>
-          <button type="button" class="fav-btn ${favOn}" data-fav="${meta.id}">★</button>
+    const elev = meta.elev ? `<span class="text-muted">${meta.elev}</span>` : "";
+    const ftag = meta.foodTag && t().foodSubs[meta.foodTag]
+      ? `<span class="text-[10px] text-rose-300 bg-rose-500/15 px-1.5 py-0.5 rounded ml-1">${t().foodSubs[meta.foodTag]}</span>` : "";
+    const favOn = isFav(meta.id);
+    return `<div class="spot-card mb-2 rounded-xl border border-line bg-surface-card hover:bg-surface-hover cursor-pointer transition border-l-[3px] ${left[meta.type] || "border-l-transparent"} p-3" data-id="${meta.id}">
+      <div class="flex items-start justify-between gap-2 mb-1">
+        <strong class="text-sm font-semibold leading-snug">${s.name}</strong>
+        <span class="flex items-center gap-1.5 shrink-0">
+          <span class="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded ${badgeClass(meta.type)}">${badge}</span>
+          <button type="button" class="fav-btn text-base leading-none ${favOn ? "text-amber-400" : "text-muted"}" data-fav="${meta.id}">★</button>
         </span>
       </div>
-      <div class="spot-stars">${stars(meta.rating)} <span class="mobile-lab">${t().mobileLabel}</span> ${elev}${ftag}
-        <span class="elev">· ${cityName(meta.city)}</span></div>
-      <p>${s.desc}</p>
-      <p class="tip">💡 ${s.tip}</p>
+      <div class="text-amber-400 text-xs mb-1.5">${stars(meta.rating)} <span class="text-muted font-medium">${t().mobileLabel}</span> ${elev}${ftag}
+        <span class="text-muted">· ${cityName(meta.city)}</span></div>
+      <p class="text-xs text-slate-300 mb-1">${s.desc}</p>
+      <p class="text-[11px] text-muted border-t border-dashed border-line pt-1.5 mt-1">💡 ${s.tip}</p>
     </div>`;
   }).join("");
   list.querySelectorAll(".spot-card").forEach(card => {
@@ -890,7 +928,12 @@ function renderList() {
 }
 
 function highlightCard(id) {
-  document.querySelectorAll(".spot-card").forEach(c => c.classList.toggle("active", +c.dataset.id === id));
+  document.querySelectorAll(".spot-card").forEach(c => {
+    const on = +c.dataset.id === id;
+    c.classList.toggle("ring-1", on);
+    c.classList.toggle("ring-sky-500/40", on);
+    c.classList.toggle("bg-surface-hover", on);
+  });
   const active = document.querySelector(`.spot-card[data-id="${id}"]`);
   if (active) active.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
@@ -906,11 +949,11 @@ function updateMarkersVisibility() {
 function updateAccountBar() {
   const bar = document.getElementById("account-bar");
   const btn = document.getElementById("account-btn");
-  if (!user) { bar.classList.add("hidden"); btn.classList.remove("has-user"); return; }
-  bar.classList.remove("hidden"); btn.classList.add("has-user");
-  bar.innerHTML = `<span>${t().accBar}, <strong>${escapeHtml(user.name || "User")}</strong> · ★ ${user.favorites.length}</span>
-    <span><button type="button" id="bar-fav">${t().accFav}</button>
-    <button type="button" id="bar-rec">${t().accRec}</button></span>`;
+  if (!user) { bar.classList.add("hidden"); btn.classList.remove("border-sky-500", "bg-sky-500/15"); return; }
+  bar.classList.remove("hidden"); btn.classList.add("border-sky-500", "bg-sky-500/15");
+  bar.innerHTML = `<span>${t().accBar}, <strong class="text-slate-100">${escapeHtml(user.name || "User")}</strong> · ★ ${user.favorites.length}</span>
+    <span class="flex gap-1.5"><button type="button" id="bar-fav" class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 text-[11px] font-semibold">${t().accFav}</button>
+    <button type="button" id="bar-rec" class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 text-[11px] font-semibold">${t().accRec}</button></span>`;
   document.getElementById("bar-fav").onclick = () => { listMode = "fav"; renderFilters(); renderSubfilters(); renderList(); updateMarkersVisibility(); };
   document.getElementById("bar-rec").onclick = () => { listMode = "rec"; renderFilters(); renderSubfilters(); renderList(); updateMarkersVisibility(); };
 }
@@ -934,10 +977,17 @@ function refreshAccountPanel() {
     document.getElementById("acc-save").textContent = d.accSave;
     const chips = document.getElementById("interest-chips");
     const labels = { city: d.filters.city, photo: d.filters.photo, nature: d.filters.nature, alpine: d.filters.alpine, food: d.filters.food, traditional: d.foodSubs.traditional, cafe: d.foodSubs.cafe };
-    chips.innerHTML = INTEREST_OPTS.map(k => `<button type="button" data-int="${k}">${labels[k] || k}</button>`).join("");
+    chips.innerHTML = INTEREST_OPTS.map(k => `<button type="button" data-int="${k}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-line bg-surface-soft text-muted hover:border-sky-500">${labels[k] || k}</button>`).join("");
     const selected = new Set();
     chips.querySelectorAll("button").forEach(b => {
-      b.onclick = () => { b.classList.toggle("on"); if (b.classList.contains("on")) selected.add(b.dataset.int); else selected.delete(b.dataset.int); chips._selected = selected; };
+      b.onclick = () => {
+        const on = b.classList.toggle("bg-sky-500/20");
+        b.classList.toggle("border-sky-500", on);
+        b.classList.toggle("text-sky-300", on);
+        b.classList.toggle("text-muted", !on);
+        if (on) selected.add(b.dataset.int); else selected.delete(b.dataset.int);
+        chips._selected = selected;
+      };
     });
     chips._selected = selected;
     document.getElementById("acc-save").onclick = () => {
@@ -963,7 +1013,7 @@ function applyLang() {
   document.getElementById("title").textContent = d.title;
   document.getElementById("subtitle").textContent = d.subtitle;
   document.getElementById("legend").innerHTML = d.legend;
-  document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  document.querySelectorAll(".lang-btn").forEach(b => b.setAttribute("data-active", b.dataset.lang === lang ? "true" : "false"));
   spotsMeta.forEach(meta => markers[meta.id]?.setPopupContent(popupHtml(meta)));
   renderFilters(); renderSubfilters(); renderCityFilters(); renderList(); updateAccountBar();
 }
