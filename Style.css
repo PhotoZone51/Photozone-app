@@ -247,6 +247,11 @@ header {
   color: #c4b5fd;
 }
 
+.badge.food {
+  background: rgba(244, 63, 94, 0.18);
+  color: #fda4af;
+}
+
 .meta-row {
   display: flex;
   flex-wrap: wrap;
