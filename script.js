@@ -412,5 +412,4 @@ function init() {
 
   applyLang();
 }
-
 document.addEventListener("DOMContentLoaded", init);
