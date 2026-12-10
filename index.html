@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kyrgyzstan Map / Карта Кыргызстана — Photo, Peaks, Food</title>
+  <title>Kyrgyzstan Map / Карта Кыргызстана</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="Style.css" />
 </head>
@@ -11,11 +11,14 @@
   <header>
     <div class="header-left">
       <h1 id="title">📸 Kyrgyzstan</h1>
-      <p id="subtitle">Photo zones • Peaks • Lakes • Cities • Food</p>
+      <p id="subtitle">Photo • Peaks • Nature • Food</p>
     </div>
-    <div class="lang-switch">
-      <button class="lang-btn active" data-lang="en">EN</button>
-      <button class="lang-btn" data-lang="ru">RU</button>
+    <div class="header-right">
+      <button type="button" id="account-btn" class="account-btn" title="Account">👤</button>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      </div>
     </div>
   </header>
 
@@ -23,9 +26,34 @@
     <div id="map"></div>
     <aside class="sidebar">
       <div class="filters" id="filters"></div>
+      <div class="subfilters hidden" id="subfilters"></div>
+      <div class="account-bar hidden" id="account-bar"></div>
       <div class="list" id="spot-list"></div>
       <div class="legend" id="legend"></div>
     </aside>
+  </div>
+
+  <!-- Account panel -->
+  <div id="account-overlay" class="overlay hidden">
+    <div class="account-panel">
+      <button type="button" class="close-panel" id="close-account">×</button>
+      <h2 id="acc-title">Account</h2>
+      <div id="acc-guest">
+        <p id="acc-intro">Save favourites and get personal recommendations. Stored only on this device.</p>
+        <label id="acc-name-label" for="acc-name">Your name</label>
+        <input id="acc-name" type="text" maxlength="40" placeholder="Name" />
+        <p class="acc-interests-label" id="acc-int-label">Interests</p>
+        <div class="interest-chips" id="interest-chips"></div>
+        <button type="button" id="acc-save" class="primary-btn">Save profile</button>
+      </div>
+      <div id="acc-user" class="hidden">
+        <p class="acc-hello" id="acc-hello"></p>
+        <p class="acc-meta" id="acc-meta"></p>
+        <button type="button" id="acc-show-fav" class="primary-btn">★ Favourites</button>
+        <button type="button" id="acc-show-rec" class="secondary-btn">✨ Recommendations</button>
+        <button type="button" id="acc-logout" class="text-btn">Reset profile</button>
+      </div>
+    </div>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
